@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O.I.M. findings presentation</title>
+<meta name="claude:search" content="A scroll-driven presentation of public website findings for three businesses: a sales representation firm, a trauma-kit maker and a medical technology startup. Readers glide through stacked full-screen sheets, jump between the companies with three tabs and search every finding by keyword. Dark, sleek design with rotating rings of words, a logo that glides into the header and click-to-expand chapter transitions. Also known as a findings deck, consulting report microsite or scrollytelling presentation.">
+<meta name="description" content="Public website findings and recommendations for DTM Sales & Marketing, Magnetic Medic and Tier One Systems, prepared by Ocean In Motion.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--abyss:#060A10;--ink:#E8F0F2;--mist:#9AADB5;--line:rgba(232,240,242,.14);--teal:#3DBCCA;--ac:var(--teal);--deep:var(--abyss);--pc:var(--teal);--hh:64px;--f1:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--f2:Manrope,ui-sans-serif,system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--abyss);color:var(--ink);font:16px/1.6 var(--f2);overflow-x:clip}
+h1,h2,h3{font-family:var(--f1);font-weight:600;line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dtm{--ac:#86ACFF;--deep:#08111F}.mm{--ac:#FF6B5D;--deep:#150B0C}.t1{--ac:#C4C99F;--deep:#121416}.end{--ac:#3DBCCA;--deep:#060A10}
+.hit{outline:2px solid var(--ac);outline-offset:6px;border-radius:6px;background:color-mix(in srgb,var(--ac) 12%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:fixed;left:16px;top:-80px;z-index:95;padding:10px 14px;border-radius:8px;background:var(--ink);color:var(--abyss);font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.prog{position:fixed;left:0;right:0;top:0;z-index:61;height:2px;background:var(--pc);transform-origin:0 50%;transform:scaleX(0)}
+.hd{position:fixed;inset:0 0 auto;z-index:50;height:var(--hh);display:flex;align-items:center;gap:20px;padding:0 max(3vw,16px)}
+.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(6,10,16,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font:700 26px/.8 var(--f1);letter-spacing:-.05em;text-decoration:none;opacity:0;transition:opacity .3s}
+.logo.on{opacity:1}
+.tabs{position:relative;display:flex;gap:2px;margin-inline:auto;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(6,10,16,.6)}
+.tabs button{position:relative;z-index:1;height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mist);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .35s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current=true]{color:#05080C}
+.pill{position:absolute;top:4px;left:0;width:0;height:38px;border-radius:999px;background:var(--pc);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),background-color .55s,opacity .3s}
+.sx{position:relative;display:flex;align-items:center;width:min(280px,26vw)}
+.sx input{width:100%;height:42px;padding:0 40px 0 14px;border:1px solid var(--line);border-radius:12px;background:rgba(232,240,242,.06);color:var(--ink);font:500 16px var(--f2);outline:none;-webkit-appearance:none;appearance:none}
+.sx input:focus{border-color:var(--pc);background:rgba(232,240,242,.1)}
+.sx input::placeholder{color:var(--mist)}
+.sx kbd{position:absolute;right:10px;padding:1px 7px;border:1px solid var(--line);border-radius:6px;color:var(--mist);font:13px var(--f2);pointer-events:none}
+.sb,.sc{display:none;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;cursor:pointer}
+.sb svg,.sc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.res{position:fixed;top:calc(var(--hh) + 8px);right:max(3vw,16px);z-index:55;width:min(560px,calc(100vw - 32px));max-height:min(64vh,560px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--line);border-radius:16px;background:#0B121A;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.res[hidden]{display:none}
+.res>p{padding:8px 10px;color:var(--mist);font-size:14px}
+.res button{display:grid;gap:3px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;text-align:left;cursor:pointer}
+.res button:hover,.res button.act{background:rgba(232,240,242,.08)}
+.res small{display:flex;align-items:center;gap:8px;color:var(--mist);font-size:13px}
+.res small i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.res span{font-size:15px;line-height:1.45}
+.res mark{background:none;color:var(--ac);font-weight:700}
+.mark{position:fixed;left:0;top:0;z-index:58;font:700 100px/.8 var(--f1);letter-spacing:-.05em;white-space:nowrap;transform-origin:0 0;pointer-events:none;will-change:transform}
+.burst{position:fixed;inset:0;z-index:80;display:grid;place-items:center;visibility:hidden;pointer-events:none;background:var(--deep);clip-path:circle(0 at var(--x,50%) var(--y,50%))}
+.burst.wave{z-index:79;background:var(--ac)}
+.burst span{padding:0 16px;font:700 clamp(48px,10vw,150px)/.9 var(--f1);letter-spacing:-.05em;text-align:center;color:var(--ac)}
+.burst.on{visibility:visible;clip-path:circle(var(--r,150vmax) at var(--x,50%) var(--y,50%));transition:clip-path .7s cubic-bezier(.65,0,.25,1)}
+#burst.on{transition-delay:.09s}
+.burst.off{opacity:0;transition:opacity .55s ease}
+@media (max-width:760px){
+.hd{justify-content:space-between}
+.tabs{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;background:rgba(6,10,16,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.tabs button{padding:0 12px;font-size:13px}
+.tabs .lg{display:none}
+.sx,.sx kbd{display:none}
+.sb{display:grid}
+.hd.srch .sx{display:flex;position:absolute;left:16px;right:68px;width:auto}
+.hd.srch .sc{display:grid;position:absolute;right:12px}
+.hd.srch .sb,.hd.srch .logo{visibility:hidden}
+.res{right:16px}
+}
+</style>
+<a class="skip" href="#dtm">Skip to the findings</a>
+<div class="prog" aria-hidden="true"></div>
+<header class="hd">
+<a class="logo" href="#top" aria-label="Ocean In Motion, back to the top">O.I.M.</a>
+<nav class="tabs" aria-label="Companies">
+<span class="pill" aria-hidden="true"></span>
+<button type="button" class="dtm" data-go="dtm" aria-current="false">DTM</button>
+<button type="button" class="mm" data-go="mm" aria-current="false">Magnetic Medic</button>
+<button type="button" class="t1" data-go="t1" aria-current="false">Tier One<span class="lg"> Systems</span></button>
+</nav>
+<div class="sx" role="search">
+<label class="vh" for="q">Search the findings</label>
+<input id="q" type="search" placeholder="Search findings" autocomplete="off" spellcheck="false" aria-controls="res" aria-expanded="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<button type="button" class="sb" aria-label="Search the findings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
+<button type="button" class="sc" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</header>
+<div id="res" class="res" role="listbox" aria-label="Search results" hidden></div>
+<div id="mark" class="mark" aria-hidden="true">O.I.M.</div>
+<div id="wave" class="burst wave" aria-hidden="true"></div>
+<div id="burst" class="burst" aria-hidden="true"><span></span></div>
+
+<main id="main">
+
+<style>
+.sheet{position:sticky;top:0;min-height:100vh;min-height:100svh;background:var(--deep);border-radius:28px 28px 0 0;box-shadow:0 -1px 0 var(--line),0 -28px 60px rgba(0,0,0,.55);overflow:clip}
+.hero{border-radius:0;box-shadow:none}
+.in{position:relative;max-width:1240px;margin:0 auto;padding:calc(var(--hh) + clamp(36px,7vh,88px)) max(5vw,16px) clamp(72px,11vh,120px);transform-origin:50% 0;will-change:transform}
+.dim{position:absolute;inset:0;z-index:6;background:#000;opacity:0;pointer-events:none}
+.ring{position:absolute;pointer-events:none;will-change:transform}
+.ring text{font:600 46px var(--f1);letter-spacing:.06em;fill:none;stroke:var(--ac);stroke-width:1.1;opacity:.6}
+.ring circle{fill:none;stroke:var(--ac);stroke-width:1;opacity:.2}
+.hero .in{display:grid;justify-items:center;text-align:center}
+.hero .ring{width:min(118vw,1180px);left:50%;top:calc(var(--hh) + clamp(36px,7vh,88px) + clamp(38px,10.4vw,120px));translate:-50% -50%}
+.fade{position:absolute;inset:0;pointer-events:none}
+.hero .fade{background:linear-gradient(to bottom,transparent calc(var(--hh) + clamp(36px,7vh,88px) + clamp(38px,10.4vw,120px) + 30px),var(--deep) calc(var(--hh) + clamp(36px,7vh,88px) + clamp(38px,10.4vw,120px) + 200px))}
+.ph{position:relative;font:700 clamp(96px,26vw,300px)/.8 var(--f1);letter-spacing:-.05em;visibility:hidden;margin-bottom:clamp(28px,5vh,52px)}
+.by{position:relative;margin-bottom:18px;color:var(--mist);font-weight:600}
+h1{position:relative;max-width:17ch;font-size:clamp(32px,4.8vw,52px)}
+.lede{position:relative;max-width:60ch;margin-top:18px;color:var(--mist);font-size:clamp(17px,1.6vw,19px)}
+.toc{position:relative;width:100%;margin-top:clamp(40px,8vh,72px);border-top:1px solid var(--line);text-align:left}
+.toc button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1.25fr) 44px;gap:24px;align-items:center;width:100%;padding:22px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.toc .nm{font:600 clamp(22px,2.6vw,30px)/1.1 var(--f1);letter-spacing:-.02em;transition:color .3s}
+.toc .fo{color:var(--mist)}
+.toc .bf b{display:block;color:var(--ac);font-size:14px;font-weight:600}
+.toc svg{width:44px;height:44px;fill:none;stroke:var(--ac);stroke-width:1.5;stroke-linecap:round;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.toc button:hover .nm{color:var(--ac)}
+.toc button:hover svg{transform:scale(1.15)}
+@media (max-width:760px){.toc button{grid-template-columns:minmax(0,1fr) 44px;gap:6px 14px}.toc .fo,.toc .bf{grid-column:1}.toc svg{grid-row:1;grid-column:2}}
+</style>
+<section class="sheet hero" id="top" data-co="" data-t="Overview">
+<div class="in">
+<svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="rh" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#rh" textLength="2740" lengthAdjust="spacing">Representation / Infrastructure / Growth / Representation / Infrastructure / Growth / </textPath></text></svg>
+<div class="fade"></div>
+<div class="ph" aria-hidden="true">O.I.M.</div>
+<p class="by">Ocean In Motion<br>Public website findings, December 13, 2026</p>
+<h1>All three businesses lose buyers at the first look.</h1>
+<p class="lede">DTM Sales &amp; Marketing, Magnetic Medic and Tier One Systems each have real strengths that their websites keep hidden. This is what their public sites show today, why it matters, and what to fix first.</p>
+<ol class="toc">
+<li><button type="button" class="dtm" data-go="dtm"><span class="nm">DTM Sales &amp; Marketing</span> <span class="fo">Modernize and optimize an existing corporate presence.</span> <span class="bf"><b>Most urgent</b> Rep email links send inquiries to the wrong inbox.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
+<li><button type="button" class="mm" data-go="mm"><span class="nm">Magnetic Medic</span> <span class="fo">Develop a storefront into a scalable commercial and institutional sales system.</span> <span class="bf"><b>Most urgent</b> The refund policy and terms are unfinished store templates.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
+<li><button type="button" class="t1" data-go="t1"><span class="nm">Tier One Systems</span> <span class="fo">Establish a corporate and technological digital foundation.</span> <span class="bf"><b>Most urgent</b> The website never says what the company makes.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
+</ol>
+</div>
+<div class="dim"></div>
+</section>
+
+<style>
+.op .in{display:grid;align-content:end;min-height:100vh;min-height:100svh}
+.op .ring{width:min(130vw,1200px);right:0;top:42%;translate:50% -50%}
+.op .fade{background:linear-gradient(to right,var(--deep) 44%,transparent 76%)}
+.op .facts{z-index:1;border-top:0}
+.op .facts::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line)}
+.op .facts::before{content:"";position:absolute;z-index:-1;top:calc(-1 * clamp(28px,5vh,56px));bottom:-60vh;left:-100vw;right:-100vw;background:linear-gradient(to bottom,transparent,var(--deep) clamp(28px,5vh,56px));pointer-events:none}
+.big{position:relative;font:700 clamp(56px,11.5vw,184px)/.86 var(--f1);letter-spacing:-.055em;will-change:transform;outline:none}
+.pos{position:relative;max-width:24ch;margin-top:clamp(20px,3vh,32px);font:500 clamp(22px,2.6vw,32px)/1.2 var(--f1);letter-spacing:-.015em;color:var(--ac)}
+.facts{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px 32px;margin-top:clamp(28px,5vh,56px);padding-top:20px;border-top:1px solid var(--line)}
+.facts dt{color:var(--mist);font-size:14px;font-weight:600}
+.facts dd{margin-top:4px}
+.sheet h2:not(.big){max-width:22ch;font-size:clamp(30px,4.2vw,52px)}
+.sub{max-width:64ch;margin-top:16px;color:var(--mist);font-size:clamp(17px,1.5vw,18px)}
+.cols{display:grid;gap:clamp(32px,4vw,64px);align-items:start;margin-top:clamp(28px,5vh,52px)}
+@media (min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols.w{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+h3{margin-bottom:12px;font-size:20px;letter-spacing:-.01em}
+.rows{max-width:820px}
+.rows li{display:grid;gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows b{color:var(--ac);font-weight:600}
+@media (min-width:700px){.rows li{grid-template-columns:minmax(0,11em) minmax(0,1fr)}}
+.cols>div>.rows,.cols>.rows{margin-top:0}
+.rows+h3,.bars+h3,.tw+h3,.steps+h3,.note+h3,p+h3{margin-top:clamp(28px,4vh,40px)}
+.mt{margin-top:clamp(24px,4vh,40px)}
+.note{margin-top:14px;color:var(--mist);font-size:14px}
+.why{max-width:72ch;margin-top:clamp(24px,4vh,40px);padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:rgba(232,240,242,.05)}
+.why b{color:var(--ac)}
+.tw{overflow-x:auto;margin-top:clamp(24px,4vh,40px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{padding:0 16px 10px 0;border-bottom:1px solid var(--line);color:var(--mist);font-size:14px;font-weight:600;text-align:left}
+td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mist);font-weight:600;white-space:normal}.stack td:empty{display:none}}
+.bars li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4.2em;gap:16px;align-items:center;padding:8px 0}
+.bars i{position:relative;height:8px;overflow:hidden;border-radius:4px;background:rgba(232,240,242,.09)}
+.bars i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:4px;background:var(--ac)}
+.bars .o i::after{background:rgba(232,240,242,.4)}
+.bars b{font:600 15px var(--f1);text-align:right}
+@media (max-width:540px){.bars li{grid-template-columns:minmax(0,1fr) 4.2em;gap:6px 12px}.bars i{grid-row:2;grid-column:1/-1}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 40px;margin-top:clamp(28px,5vh,52px)}
+.figs div{padding-top:16px;border-top:1px solid var(--line)}
+.figs strong{display:block;font:600 clamp(38px,5vw,68px)/1 var(--f1);letter-spacing:-.04em}
+.figs span{display:block;max-width:32ch;margin-top:10px;color:var(--mist)}
+.steps{display:grid;gap:10px;counter-reset:s}
+.steps li{position:relative;padding:14px 16px 14px 58px;border:1px solid var(--line);border-radius:14px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#06090D;font:600 14px var(--f1)}
+.steps b{display:block}
+.tl li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.tl li>span{font-weight:600}
+.tl li>span small{display:block;color:var(--mist);font-size:14px;font-weight:500}
+.tl .tr{position:relative;height:24px;border-radius:4px;background:rgba(232,240,242,.05)}
+.tl .tr i{position:absolute;top:4px;left:var(--l);width:var(--w);height:16px;border-radius:4px;background:var(--ac)}
+.tl .tr i.more{background:linear-gradient(90deg,var(--ac) 65%,transparent)}
+.tl p{grid-column:1/-1;color:var(--mist);font-size:15px}
+.ax{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:20px;padding-top:8px;border-top:1px solid var(--line);color:var(--mist);font-size:13px}
+.ax div{display:flex;justify-content:space-between}
+@media (max-width:640px){.tl li,.ax{grid-template-columns:minmax(0,1fr)}.ax>span{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.tmpl li{border-style:dashed;color:var(--ac);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nx .in{display:grid;place-items:center;align-content:center;min-height:100vh;min-height:100svh;text-align:center}
+.nx p{max-width:44ch;margin-top:24px;color:var(--mist)}
+.go{display:grid;place-content:center;gap:8px;width:clamp(220px,32vw,340px);aspect-ratio:1;border:1px solid var(--ac);border-radius:50%;background:none;cursor:pointer;transition:background-color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.go:hover{background:color-mix(in srgb,var(--ac) 14%,transparent);transform:scale(1.04)}
+.go small{color:var(--mist);font-size:14px;font-weight:600}
+.go span{padding:0 18px;font:600 clamp(26px,3.4vw,40px)/1.05 var(--f1);letter-spacing:-.03em;color:var(--ac)}
+</style>
+
+<section class="sheet op dtm" id="dtm" data-co="dtm" data-t="DTM Sales &amp; Marketing">
+<div class="in">
+<svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="rd" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#rd" textLength="2740" lengthAdjust="spacing">Relationships / Coverage / Credibility / Directory / Relationships / Coverage / Credibility / Directory / </textPath></text></svg>
+<div class="fade"></div>
+<h2 class="big" tabindex="-1">DTM Sales <br>&amp; Marketing</h2>
+<p class="pos">From a static informational resource to a scalable digital foundation.</p>
+<dl class="facts">
+<div><dt>Founded</dt><dd>2012</dd></div>
+<div><dt>Business</dt><dd>Represents manufacturers to public safety and commercial fleet buyers nationwide</dd></div>
+<div><dt>Team</dt><dd>Fleet and Tactical reps; 22 people on the team page</dd></div>
+<div><dt>Website</dt><dd>dtmrepgroup.com</dd></div>
+</dl>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet dtm" data-co="dtm" data-t="Contact paths">
+<div class="in">
+<h2>Inquiries are leaking before anyone can answer them.</h2>
+<p class="sub">The rep directory is the front door for manufacturers and agencies. When rechecked on December 13, 2026, several of its links opened a different inbox than the one shown on screen.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Link on the page</th><th>What it actually opens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>A Fleet rep’s address (Gulf states, two links)</td><td>A different rep’s inbox</td><td>Point both links to the rep’s own address</td></tr>
+<tr><td>A Midwest rep’s address</td><td>An address listed nowhere on the site</td><td>Confirm who owns it, then correct the link</td></tr>
+<tr><td>A Northeast rep’s address (two links)</td><td>An inbox on another company’s domain</td><td>Use a DTM address, or label the partner clearly</td></tr>
+<tr><td>Contact Us, on every page</td><td>“mangers@”, likely a misspelling of “managers”</td><td>Confirm the intended mailbox before changing it</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div>
+<h3>More contact gaps</h3>
+<ul class="rows">
+<li><b>Two listings</b> <span>One rep appears under two different addresses on different pages, and another under two phone numbers with different area codes.</span></li>
+<li><b>Outside domains</b> <span>Several reps list personal Gmail addresses or another company’s domain, so leads leave DTM’s control.</span></li>
+<li><b>Contact page</b> <span>A form with no phone number or address. If the form fails there is no backup, so it needs a real test.</span></li>
+</ul>
+</div>
+<p class="why"><b>Why it matters.</b> Reps are typically paid on sales in their territory. A misrouted inquiry is lost income for DTM and a lost sale for the manufacturer it represents, and nobody learns that a lead was lost.</p>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet dtm" data-co="dtm" data-t="Scorecard">
+<div class="in">
+<h2>The site works as a brochure, not a business tool.</h2>
+<div class="cols w">
+<div>
+<h3>Public-facing maturity</h3>
+<ul class="bars">
+<li><span>Brand positioning</span><i style="--v:50%"></i><b>5/10</b></li>
+<li><span>Website structure</span><i style="--v:40%"></i><b>4/10</b></li>
+<li><span>Navigation</span><i style="--v:40%"></i><b>4/10</b></li>
+<li><span>Credibility presentation</span><i style="--v:40%"></i><b>4/10</b></li>
+<li><span>Inquiry experience</span><i style="--v:30%"></i><b>3/10</b></li>
+<li><span>SEO content depth</span><i style="--v:30%"></i><b>3/10</b></li>
+<li><span>GEO content readiness</span><i style="--v:20%"></i><b>2/10</b></li>
+<li><span>Content infrastructure</span><i style="--v:20%"></i><b>2/10</b></li>
+<li><span>Visible sales integration</span><i style="--v:20%"></i><b>2/10</b></li>
+<li><span>Visible automation</span><i style="--v:10%"></i><b>1/10</b></li>
+</ul>
+<p class="note">Qualitative judgments from public content, not measured scores or traffic data. Internal systems were not assessed.</p>
+</div>
+<div>
+<h3>Core finding</h3>
+<p>The site operates mainly as an informational resource. Its public content, directory consistency and limited navigation are immediate opportunities to modernize.</p>
+<h3>Immediate priority</h3>
+<p>Correct public information, sharpen corporate positioning and modernize the site structure before investing in automation or new marketing.</p>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet dtm" data-co="dtm" data-t="Credibility details">
+<div class="in">
+<h2>Small errors undercut a firm that sells trust.</h2>
+<ul class="rows mt">
+<li><b>Homepage</b> <span>The heading “The DTM COmmittment” has a spelling error and stray capitals.</span></li>
+<li><b>Team page</b> <span>One job title reads “CFjOe”. 14 of the 22 people show no title, and no one has a photo.</span></li>
+<li><b>Coverage map</b> <span>The same flat map image appears twice. Virginia is colored on it but named in neither written list.</span></li>
+<li><b>Regions</b> <span>In-house region names such as “TALO” and “Mink”, and overlapping assignments: three Tactical reps all list California and Nevada.</span></li>
+<li><b>Homepage</b> <span>A placeholder link under “Nationwide Presence” goes nowhere.</span></li>
+<li><b>Photos</b> <span>Generic stock images, with no descriptions for Google or screen readers.</span></li>
+<li><b>Search listing</b> <span>An all-caps slogan fills the page title, and the site gives Google no description.</span></li>
+<li><b>Footer</b> <span>No privacy policy, terms, copyright line or social links, although more than 20 direct phone numbers and emails are published.</span></li>
+</ul>
+<p class="why"><b>One authoritative directory.</b> Keep one record per rep (name, role, division, territory and approved contact) and feed the map, the team page and the coverage lists from it. One change then updates every page.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet dtm" data-co="dtm" data-t="Brand direction">
+<div class="in">
+<h2>Lead with what no competitor can claim: former officers in every region.</h2>
+<p class="sub">The Who We Serve page says more than half the team is retired or former law enforcement. The homepage mentions it only in passing, and the About page not at all.</p>
+<div class="cols">
+<div>
+<h3>Two audiences, two front doors</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Visitor</th><th>What they need to see</th><th>Front door</th></tr></thead>
+<tbody>
+<tr><td>A manufacturer choosing a rep group</td><td>Territory reach, relationships, brands already carried, results</td><td>Represent your product</td></tr>
+<tr><td>An agency, dealer or distributor</td><td>Who covers their state, which products DTM handles, how to reach that rep today</td><td>Find your rep</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Creative direction</h3>
+<ul class="rows">
+<li><b>Photography</b> <span>Reps with agencies, trade-show booths, upfitted fleet vehicles, and matching team portraits in place of stock images.</span></li>
+<li><b>Territory finder</b> <span>A pick-your-state map that shows the Fleet and Tactical rep for each state, in plain state names.</span></li>
+<li><b>Line card</b> <span>The brands DTM represents, grouped by Fleet and Tactical, shown with each maker’s permission.</span></li>
+<li><b>Voice</b> <span>A senior sales executive briefing a client: specific statements a buyer can check, such as “Fleet and Tactical reps in every region since 2012.”</span></li>
+<li><b>Story</b> <span>Why DTM started in 2012, and how former officers came to represent the gear they once carried.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet dtm" data-co="dtm" data-t="Market">
+<div class="in">
+<h2>A competitor down the road already shows its proof.</h2>
+<ul class="rows mt">
+<li><b>144th Marketing Group</b> <span>A public-safety rep agency in Peachtree City, Georgia, named Streamlight’s 2025 Law Enforcement Sales Rep Agency of the Year for its Southeast sales, announced in March 2026. DTM covers the same Southeast states.</span></li>
+<li><b>KMR Group</b> <span>Publishes a detailed company history that makes its people’s experience visible.</span></li>
+<li><b>Fleet Reps</b> <span>Shows a clear fleet specialization, with navigation built for manufacturers.</span></li>
+<li><b>Existing listings</b> <span>DTM already appears in OTOA and Florida Police Chiefs Association exhibitor directories. Identical company facts across them help search engines and AI tools describe DTM accurately.</span></li>
+</ul>
+<p class="note">Benchmarks compare public communication, not company quality, market share or sales performance.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet dtm" data-co="dtm" data-t="Plan">
+<div class="in">
+<h2>Fix the facts first, then build the foundation.</h2>
+<ul class="tl mt">
+<li><span>Foundation <small>Weeks 1–2</small></span><div class="tr"><i style="--l:0%;--w:7.7%"></i></div><p>Verify contacts and territories, correct content, set brand standards and assess website needs.</p></li>
+<li><span>Modernize <small>Weeks 3–8</small></span><div class="tr"><i style="--l:7.7%;--w:23.1%"></i></div><p>New site structure and navigation, the representative directory and a sound technical foundation.</p></li>
+<li><span>Visibility and support <small>Months 2–3</small></span><div class="tr"><i style="--l:15.4%;--w:34.6%"></i></div><p>SEO and GEO, baseline analytics, corporate content and scoped AI website support if approved.</p></li>
+<li><span>Integrate and scale <small>Months 3–6 and on</small></span><div class="tr"><i class="more" style="--l:30.8%;--w:69.2%"></i></div><p>CRM review, approved workflow automation, central records, dashboards and governance.</p></li>
+</ul>
+<div class="ax" aria-hidden="true"><span></span><div><span>Start</span><span>Month 6</span></div></div>
+<h3>Where O.I.M. fits</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th>Package</th><th>Scope for DTM</th><th>Priority</th></tr></thead>
+<tbody>
+<tr><td>Anchor</td><td>Brand strategy, messaging, corporate identity, guidelines and capability documents</td><td>Immediate</td></tr>
+<tr><td>Harbor</td><td>Modern website, content structure, directory and coverage, accessibility review</td><td>Immediate</td></tr>
+<tr><td>Waves</td><td>SEO, GEO, analytics and search performance</td><td>High</td></tr>
+<tr><td>Tide</td><td>Corporate content, photography, video and event coverage</td><td>Secondary</td></tr>
+<tr><td>Fleet</td><td>Ongoing coordination of marketing, website, content and reporting</td><td>Long-term</td></tr>
+<tr><td>Horizon</td><td>Technology assessment, CRM, AI, automation and executive reporting</td><td>Discovery</td></tr>
+</tbody></table></div>
+<p class="note">Scope and fees follow a discovery review.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet nx dtm" data-co="dtm" data-t="Next: Magnetic Medic">
+<div class="in">
+<button type="button" class="go mm" data-go="mm"><small>Next company</small><span>Magnetic Medic</span></button>
+<p>A strong, differentiated product sold through an unfinished storefront.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet op mm" id="mm" data-co="mm" data-t="Magnetic Medic">
+<div class="in">
+<svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="rm" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#rm" textLength="2740" lengthAdjust="spacing">Visible / Reachable / Ready / Visible / Reachable / Ready / Visible / Reachable / Ready / </textPath></text></svg>
+<div class="fade"></div>
+<h2 class="big" tabindex="-1">Magnetic <br>Medic</h2>
+<p class="pos">From product storefront to scalable emergency preparedness brand.</p>
+<dl class="facts">
+<div><dt>Product</dt><dd>Magnetic, modular trauma kits in four colors</dd></div>
+<div><dt>Made</dt><dd>Phoenix, Arizona, as stated on the site</dd></div>
+<div><dt>Mission</dt><dd>Protect and Preserve Life</dd></div>
+<div><dt>Sales</dt><dd>A Shopify store, plus a dealer listing at Dana Safety Supply</dd></div>
+</dl>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Legal pages">
+<div class="in">
+<h2>The refund policy and terms are still store templates.</h2>
+<p class="note">Template text still live on the site:</p>
+<ul class="chips tmpl mt">
+<li>[INSERT RETURN ADDRESS]</li>
+<li>My Store</li>
+<li>[LINK]</li>
+<li>Note to merchant</li>
+</ul>
+<ul class="rows mt">
+<li><b>Refund policy</b> <span>The return address is a placeholder, the rules are borrowed from clothing and flower shops, returns go to a Gmail address, and nothing bought on sale can be returned.</span></li>
+<li><b>Terms of service</b> <span>The company is called “My Store”, link blanks and an internal merchant note remain, and no governing state is named.</span></li>
+<li><b>Terms, Section 3</b> <span>Purchases are limited to personal or household use, with no resale. That clause shuts out police agencies and dealers, the two best customers.</span></li>
+</ul>
+<p class="why"><b>The fix.</b> Rewrite both pages for medical gear: sealed contents and unused pouches can come back, opened sterile items can’t, and defects are always covered. A lawyer should approve the final text.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Scorecard">
+<div class="in">
+<h2>A strong product sits behind a weak storefront.</h2>
+<div class="cols w">
+<div>
+<h3>Preliminary digital maturity</h3>
+<ul class="bars">
+<li><span>Product concept and differentiation</span><i style="--v:80%"></i><b>8/10</b></li>
+<li><span>Brand representation</span><i style="--v:50%"></i><b>5/10</b></li>
+<li><span>E-commerce sales presentation</span><i style="--v:50%"></i><b>5/10</b></li>
+<li><span>Website content and structure</span><i style="--v:40%"></i><b>4/10</b></li>
+<li><span>Trust and credibility</span><i style="--v:40%"></i><b>4/10</b></li>
+<li><span>SEO and GEO readiness</span><i style="--v:30%"></i><b>3/10</b></li>
+<li><span>Customer education</span><i style="--v:30%"></i><b>3/10</b></li>
+<li><span>Institutional sales infrastructure</span><i style="--v:20%"></i><b>2/10</b></li>
+</ul>
+<p class="note">Qualitative assessment from publicly visible content, not measured scores. CRM, automation, security, analytics and finances are unscored.</p>
+</div>
+<div>
+<h3>Key decision</h3>
+<p>Prioritize professionalism, institutional purchasing and the store’s foundation before spending heavily on paid advertising.</p>
+<h3>Business model</h3>
+<p>Direct-to-consumer online sales today, with room for government, department, wholesale and other organizational sales.</p>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Store details">
+<div class="in">
+<h2>Small errors sit right at the point of purchase.</h2>
+<div class="cols w">
+<ul class="rows">
+<li><b>Homepage</b> <span>The Medical Contents picture links to a misspelled page that doesn’t exist.</span></li>
+<li><b>Mass Casualty Pack</b> <span>A “Sale” label with no original price, while the refund policy bars returns on sale items.</span></li>
+<li><b>Kit page</b> <span>The link-preview price reads $135 while the page shows $225.</span></li>
+<li><b>Kit page</b> <span>The six-item contents list lives on a different page, and magnet strength, size and weight appear nowhere in text.</span></li>
+<li><b>Homepage</b> <span>Free shipping on two or more kits is stated on the kit page but not visible on the homepage.</span></li>
+<li><b>Typos</b> <span>“Invididual”, “Cosures” and “handle bars”. “Velcro” is also a protected trademark.</span></li>
+<li><b>Email</b> <span>Three addresses for different jobs: info@ for agencies, contact@ for privacy and a Gmail address for returns.</span></li>
+</ul>
+<div>
+<h3>The lineup</h3>
+<ul class="rows">
+<li><b>$225</b> <span>Magnetic Medic Kit</span></li>
+<li><b>$120</b> <span>Mass Casualty Pack, pack only</span></li>
+<li><b>$110</b> <span>Medical Contents refill, no pouch</span></li>
+<li><b>$8</b> <span>Velcro Closures</span></li>
+</ul>
+<p class="note">Prices shown on the public site in December 2026.</p>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Claims">
+<div class="in">
+<h2>Three claims need paperwork behind them.</h2>
+<div class="cols w">
+<div>
+<h3>Made in USA</h3>
+<p>The homepage says everything is made and ships from Phoenix and shows a Made in USA emblem, yet the kit holds branded medical items from other makers. A plain Made in USA claim needs “all or virtually all” U.S. content. Safer wording: “Pouch made in Phoenix, AZ.”</p>
+<h3>Patent pending</h3>
+<p>Confirm the filing date. An early-stage patent filing lapses after 12 months unless a full application follows.</p>
+<h3>Genuine components</h3>
+<p>Counterfeit C-A-T tourniquets have snapped during real emergencies. If the kit’s components come through authorized channels, say so; trained buyers look for it.</p>
+</div>
+<div class="figs" style="margin-top:0">
+<div><strong>$53,088</strong><span>Maximum FTC civil penalty per violation for an unsupported Made in USA claim. The FTC made these claims a 2026 enforcement priority.</span></div>
+</div>
+</div>
+<p class="note">These are flags for professional review, not legal advice.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Market">
+<div class="in">
+<h2>The magnet has to earn a $225 price.</h2>
+<div class="cols w">
+<div>
+<h3>Vehicle trauma kits by price</h3>
+<ul class="bars">
+<li class="o"><span>Enhanced hard-case kit</span><i style="--v:100%"></i><b>$399</b></li>
+<li class="o"><span>Multi-patient response kit</span><i style="--v:97.7%"></i><b>$389.99</b></li>
+<li><span>Magnetic Medic, direct</span><i style="--v:56.4%"></i><b>$225</b></li>
+<li><span>Magnetic Medic at Dana, shipped</span><i style="--v:53.9%"></i><b>$215</b></li>
+<li class="o"><span>Patrol vehicle trauma kit</span><i style="--v:49.9%"></i><b>$199</b></li>
+<li class="o"><span>Vehicle headrest kit</span><i style="--v:47.6%"></i><b>$189.99</b></li>
+</ul>
+<p class="note">Grey bars are competing kits on one public-safety dealer’s page; colored bars are Magnetic Medic. List prices, December 2026.</p>
+</div>
+<ul class="rows">
+<li><b>The dealer</b> <span>Dana Safety Supply, an emergency-vehicle outfitter with 30+ locations, lists the kit at $215 with shipping included and a 3–5 week lead time. A department comparing prices sees a better deal there than direct.</span></li>
+<li><b>How rivals sell</b> <span>Competing dealers pitch departments with outcomes, such as officers arriving about five minutes before EMS, and offer quotes, purchase orders, net-30 terms and fleet pricing.</span></li>
+<li><b>Fleet math</b> <span>One department outfitting 40 patrol cars is a $9,000 order at $225 a kit.</span></li>
+<li><b>Refills</b> <span>The $110 contents set is a natural repeat purchase after a kit is used or its supplies age out.</span></li>
+</ul>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Agency purchasing">
+<div class="in">
+<h2>Agencies need their own way to buy.</h2>
+<div class="cols">
+<div>
+<h3>Today</h3>
+<ol class="steps">
+<li>Visit the website</li>
+<li>Find the product</li>
+<li>Find an email address on the kit page</li>
+<li>Send an inquiry</li>
+</ol>
+</div>
+<div>
+<h3>Proposed</h3>
+<ol class="steps">
+<li>Agency landing page</li>
+<li>Product configuration</li>
+<li>Request for quotation</li>
+<li>Lead logged in a CRM</li>
+<li>Sales follow-up</li>
+<li>Order and replenishment</li>
+</ol>
+</div>
+</div>
+<div class="tw"><table class="stack">
+<thead><tr><th>Capability</th><th>Magnetic Medic</th><th>Rescue Essentials</th></tr></thead>
+<tbody>
+<tr><td>Online shopping</td><td>Available</td><td>Available</td></tr>
+<tr><td>Government sales</td><td>Email inquiry</td><td>Contract sales page</td></tr>
+<tr><td>Quote tools</td><td>Not identified</td><td>Quote builder</td></tr>
+<tr><td>Shopping by industry</td><td>Limited visible paths</td><td>Established categories</td></tr>
+<tr><td>Custom orders</td><td>Not clearly described</td><td>Promoted institutional services</td></tr>
+</tbody></table></div>
+<p class="note">Purchasing infrastructure to build: volume pricing, purchase orders and tax-exempt orders, downloadable spec sheets, dealer applications and department replenishment.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Creative direction">
+<div class="in">
+<h2>Show the magnet working, then show who trusts it.</h2>
+<div class="cols w">
+<ul class="rows">
+<li><b>Signature image</b> <span>The red kit on a patrol partition. Red reads as medical at a glance; Black, Multicam and Ranger Green serve buyers who want a low profile.</span></li>
+<li><b>Photography</b> <span>Real placements (partition, console, locker, range bag, ranch truck) plus studio shots with the six contents laid out and labeled.</span></li>
+<li><b>Video</b> <span>A 15-second demo that works with the sound off: sticks to metal, one-hand grab, full trauma kit inside.</span></li>
+<li><b>Voice</b> <span>A calm instructor: short sentences and hard numbers, no vague boasts.</span></li>
+<li><b>Story</b> <span>Named founders with faces, and the mission, Protect and Preserve Life, as the closing line.</span></li>
+</ul>
+<div>
+<h3>Proposed navigation</h3>
+<ul class="rows">
+<li><b>Shop</b> <span>Trauma kits, mass casualty packs, medical refills, accessories, compare products</span></li>
+<li><b>Industries</b> <span>Law enforcement, fire and EMS, military, outdoor and civilian, organizations</span></li>
+<li><b>Resources</b> <span>About us, product education, FAQs and support, agency purchasing, contact</span></li>
+</ul>
+<p class="note">Two paths from every page, individual purchases and organizational purchasing, built on the existing Shopify store rather than a new platform.</p>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet mm" data-co="mm" data-t="Plan">
+<div class="in">
+<h2>Credibility in 30 days, sales infrastructure by 60.</h2>
+<ul class="tl mt">
+<li><span>Foundation and credibility <small>Days 1–30</small></span><div class="tr"><i style="--l:0%;--w:25%"></i></div><p>Correct website errors, review policies, standardize email, improve product information and set baselines.</p></li>
+<li><span>Sales infrastructure <small>Days 30–60</small></span><div class="tr"><i style="--l:25%;--w:25%"></i></div><p>Restructure the site, build agency purchasing paths, create sales materials and CRM workflows.</p></li>
+<li><span>Marketing and visibility <small>Days 60–90</small></span><div class="tr"><i style="--l:50%;--w:25%"></i></div><p>Expand SEO and GEO, start a content plan, build industry pages and test approved ad channels.</p></li>
+<li><span>Long-term scalability <small>Day 90 on</small></span><div class="tr"><i class="more" style="--l:75%;--w:25%"></i></div><p>AI, advanced automation, dashboards, distributor development and institutional growth.</p></li>
+</ul>
+<div class="ax" aria-hidden="true"><span></span><div><span>Day 1</span><span>Day 120</span></div></div>
+<div class="cols">
+<div>
+<h3>Search terms to research</h3>
+<ul class="chips">
+<li>magnetic trauma kit</li><li>police vehicle trauma kit</li><li>patrol car medical kit</li><li>mass casualty medical pack</li><li>fleet emergency medical kits</li><li>off-road trauma kit</li><li>bulk trauma kits</li>
+</ul>
+<p class="note">Proposed terms for research, not verified search volumes.</p>
+</div>
+<div>
+<h3>Where O.I.M. fits</h3>
+<div class="tw" style="margin-top:0"><table class="stack">
+<thead><tr><th>Package</th><th>Scope for Magnetic Medic</th><th>Opportunity</th></tr></thead>
+<tbody>
+<tr><td>Anchor</td><td>Positioning, documentation and professional standards</td><td>Very high</td></tr>
+<tr><td>Harbor</td><td>Shopify structure, product pages and agency purchasing</td><td>Very high</td></tr>
+<tr><td>Waves</td><td>SEO, GEO, conversion and lead generation</td><td>Very high</td></tr>
+<tr><td>Tide</td><td>Social strategy, photography, video and education</td><td>High</td></tr>
+<tr><td>Fleet</td><td>CRM, automation, AI, analytics and ongoing management</td><td>High</td></tr>
+<tr><td>Horizon</td><td>Procurement, institutional sales and partnerships</td><td>Very high</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet nx mm" data-co="mm" data-t="Next: Tier One Systems">
+<div class="in">
+<button type="button" class="go t1" data-go="t1"><small>Next company</small><span>Tier One Systems</span></button>
+<p>A medical technology company with a regulated product and a placeholder website.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet op t1" id="t1" data-co="t1" data-t="Tier One Systems">
+<div class="in">
+<svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="rt" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#rt" textLength="2740" lengthAdjust="spacing">Representation / Infrastructure / Growth / Representation / Infrastructure / Growth / </textPath></text></svg>
+<div class="fade"></div>
+<h2 class="big" tabindex="-1">Tier One <br>Systems</h2>
+<p class="pos">A digital foundation, not just a website.</p>
+<dl class="facts">
+<div><dt>Website</dt><dd>A coming-soon page with an email signup</dd></div>
+<div><dt>Product area</dt><dd>Field blood and IV fluid warming, according to the team’s notes</dd></div>
+<div><dt>Public record</dt><dd>Patent applications under the Tier One Systems LLC name; the link to this company is unconfirmed</dd></div>
+<div><dt>Social</dt><dd>Instagram, @tieronesystems</dd></div>
+</dl>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet t1" data-co="t1" data-t="Public presence">
+<div class="in">
+<h2>The website never says what the company makes.</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Area</th><th>What the public sees</th></tr></thead>
+<tbody>
+<tr><td>Website</td><td>A coming-soon page with a logo and an email signup</td></tr>
+<tr><td>Search listing</td><td>Google’s description reads “Landing Page for Tier One Systems”</td></tr>
+<tr><td>Company</td><td>No overview, team, contact details or link to Instagram</td></tr>
+<tr><td>Product</td><td>No product pages, specifications or status</td></tr>
+<tr><td>Buyers</td><td>No path for agencies, distributors or partners, only the email signup</td></tr>
+<tr><td>Documentation</td><td>Patent applications found elsewhere, not linked from the site</td></tr>
+<tr><td>Privacy</td><td>Email addresses collected with no privacy policy</td></tr>
+<tr><td>Systems</td><td>CRM, analytics and automation not verified</td></tr>
+</tbody></table></div>
+<p class="note">Similar company names already make the brand hard to find in search.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet t1" data-co="t1" data-t="FDA guardrails">
+<div class="in">
+<h2>FDA rules decide what the site can say, and when it can sell.</h2>
+<div class="cols">
+<div>
+<h3>A gated launch path</h3>
+<ol class="steps">
+<li><b>Pre-launch</b> Brand, team, status line, updates signup and an agency interest form. No orders.</li>
+<li><b>FDA clearance</b> Blood warmers and IV fluid warmers are Class II devices that need 510(k) clearance before sale.</li>
+<li><b>Agency sales</b> Quotes, purchase orders, spec sheets, instructions for use and warranty terms.</li>
+<li><b>Online checkout</b> Only with a payment provider that accepts medical devices.</li>
+</ol>
+</div>
+<ul class="rows">
+<li><b>Before clearance</b> <span>FDA lets a company advertise a device whose clearance is pending, but not take orders or get set up to take them. That rules out pre-orders, deposits, “reserve yours” buttons and purchase quotes.</span></li>
+<li><b>Status line</b> <span>Written with a regulatory consultant, for example “In development. Not available for sale.” Say “pending FDA clearance” only once an application is filed.</span></li>
+<li><b>Payments</b> <span>Shopify’s own payment service lists medical devices among the products it doesn’t support.</span></li>
+<li><b>Patents</b> <span>Patent filings don’t establish availability, clearance or performance.</span></li>
+<li><b>Sourcing</b> <span>Larger Defense Department contracts can require U.S.-made textiles, so document where the fabric and parts come from.</span></li>
+</ul>
+</div>
+<p class="note">These are flags for professional review, not legal or regulatory advice.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet t1" data-co="t1" data-t="Market">
+<div class="in">
+<h2>Field blood programs are growing fast, with federal money behind them.</h2>
+<div class="figs">
+<div><strong>About 400</strong><span>of roughly 15,000 U.S. EMS agencies now run prehospital blood programs.</span></div>
+<div><strong>24 to 46</strong><span>states that let paramedics start a blood transfusion, up since the national coalition formed.</span></div>
+<div><strong>$282.4M</strong><span>announced by NHTSA in 2026: $80 million in spring and $202.4 million in November.</span></div>
+<div><strong>$20–25K</strong><span>to set up a program, plus $1,200 to $1,500 per transfusion.</span></div>
+</div>
+<div class="cols w">
+<div>
+<h3>The benchmark: QinFlow Warrior, FDA-cleared in December 2022</h3>
+<div class="tw" style="margin-top:0"><table class="stack">
+<thead><tr><th>Model</th><th>List price</th><th>Liters per charge</th><th>Weight</th></tr></thead>
+<tbody>
+<tr><td>Warrior Lite, Lite battery</td><td>$3,989.99</td><td>1.3 L</td><td>1.76 lb</td></tr>
+<tr><td>Warrior Lite, Extra Power battery</td><td>$5,599.99</td><td>3 L</td><td>2.39 lb</td></tr>
+<tr><td>Warrior, Enhanced battery</td><td>$3,849.99</td><td>3.5 L</td><td>3.79 lb</td></tr>
+</tbody></table></div>
+<p class="note">Each use also needs a single-use warming unit, listed at $143.99. Prices from Bound Tree Medical’s listing.</p>
+</div>
+<p class="why"><b>The positioning question.</b> Inline warmers heat blood as it flows into the patient. If Tier One’s product keeps bags warm before and during transport, it may work alongside them rather than against them. The answer changes the headline, the price story and who to call first.</p>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<style>
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,86px),1fr));gap:10px}
+.sw+h3{margin-top:clamp(28px,4vh,40px)}
+.sw div{overflow:hidden;border:1px solid var(--line);border-radius:14px}
+.sw i{display:block;height:84px}
+.sw p{padding:10px 12px;font-size:14px;font-weight:600}
+.sw small{display:block;color:var(--mist);font-weight:500}
+.mock{padding:clamp(24px,4vw,44px);border:1px solid var(--line);border-radius:18px;background:#121416;color:#E8E8E3}
+.mock small{color:#A9AD95;font-weight:600}
+.mock strong{display:block;margin-top:10px;font:600 clamp(30px,4vw,48px)/1.02 var(--f1);letter-spacing:-.035em}
+.mock p{max-width:36ch;margin-top:12px;color:#B9BBB2}
+.mock div{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mock span{padding:10px 16px;border:1px solid #686E58;border-radius:999px;font-size:14px;font-weight:600}
+.mock span:first-child{background:#E8E8E3;color:#121416;border-color:#E8E8E3}
+</style>
+<section class="sheet t1" data-co="t1" data-t="Creative direction">
+<div class="in">
+<h2>Present a technology developer, not a tactical store.</h2>
+<div class="cols">
+<div>
+<h3>Proposed palette</h3>
+<div class="sw">
+<div><i style="background:#121416"></i><p>Carbon<small>#121416</small></p></div>
+<div><i style="background:#353C42"></i><p>Gunmetal<small>#353C42</small></p></div>
+<div><i style="background:#686E58"></i><p>Olive<small>#686E58</small></p></div>
+<div><i style="background:#E8E8E3"></i><p>Off-white<small>#E8E8E3</small></p></div>
+<div><i style="background:#A5262C"></i><p>Medical red<small>#A5262C</small></p></div>
+</div>
+<h3>Reference concepts</h3>
+<ul class="rows">
+<li><b>Anduril</b> <span>Cinematic technology presentation</span></li>
+<li><b>North American Rescue</b> <span>Product education and clear resources</span></li>
+<li><b>Palantir</b> <span>Restrained, editorial technology branding</span></li>
+<li><b>Safeguard Medical</b> <span>Mission- and audience-based navigation</span></li>
+</ul>
+<p class="note">References for tone, not designs to copy.</p>
+</div>
+<div>
+<h3>Proposed homepage</h3>
+<div class="mock">
+<small>Mission-driven technology</small>
+<strong>Engineered for critical moments.</strong>
+<p>Developing innovative medical technologies for demanding environments.</p>
+<div><span>Explore technology</span><span>Partner with us</span></div>
+</div>
+<p class="note">Concept copy from the strategy report. No product image or clinical claim is shown as verified.</p>
+<ul class="rows mt">
+<li><b>Look</b> <span>Industrial typography, authentic product photography, engineering grids and subtle motion.</span></li>
+<li><b>Product name</b> <span>“Warming sleeve” already describes part of another maker’s FDA-cleared warmer. Give the product a name the company can own.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<style>
+.nav6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:clamp(24px,4vh,40px)}
+.nav6 div{padding:16px;border:1px solid var(--line);border-radius:14px}
+.nav6 b{display:block;font:600 18px var(--f1);color:var(--ac)}
+.nav6 span{display:block;margin-top:6px;color:var(--mist);font-size:15px}
+</style>
+<section class="sheet t1" data-co="t1" data-t="Structure">
+<div class="in">
+<h2>Separate paths for buyers, partners and the curious.</h2>
+<div class="nav6">
+<div><b>Company</b> <span>Mission, leadership, history</span></div>
+<div><b>Technology</b> <span>Engineering, research, innovation</span></div>
+<div><b>Products</b> <span>Specifications, demonstrations</span></div>
+<div><b>Applications</b> <span>Defense, EMS, healthcare</span></div>
+<div><b>Resources</b> <span>Research, documents, news</span></div>
+<div><b>Contact</b> <span>Procurement, partnerships</span></div>
+</div>
+<div class="cols">
+<div>
+<h3>Priority journeys</h3>
+<ul class="rows">
+<li><b>Institutional buyer</b> <span>Application page, then technology information, then a procurement inquiry.</span></li>
+<li><b>Distributor or research partner</b> <span>Company and evidence, then a partnership request.</span></li>
+<li><b>Interested visitor</b> <span>Mission, then product information once cleared for publication, then subscribe or contact.</span></li>
+</ul>
+</div>
+<div>
+<h3>Inquiry types for one CRM</h3>
+<ul class="chips">
+<li>Government inquiries</li><li>Medical organizations</li><li>Distributors</li><li>Research partners</li><li>Commercial customers</li><li>Potential investors</li>
+</ul>
+<p class="note">Launch on a fast, accessible, mobile-first site with a content system; add secure portals only when the business case warrants them.</p>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet t1" data-co="t1" data-t="Plan">
+<div class="in">
+<h2>Build in four deliberate phases.</h2>
+<ol class="steps mt">
+<li><b>Establish the foundation</b> Corporate identity, messaging, website, professional email, security, basic SEO and analytics.</li>
+<li><b>Commercial infrastructure</b> CRM, institutional sales paths, product documentation, demonstrations and partnership inquiries.</li>
+<li><b>Market authority</b> Content marketing, advanced SEO and GEO, industry outreach, social media and professional campaigns.</li>
+<li><b>Scale and optimize</b> AI, advanced automation, executive dashboards, secure portals and ongoing business development.</li>
+</ol>
+<div class="cols">
+<div>
+<h3>Protect the foundation</h3>
+<ul class="rows">
+<li><b>Email</b> <span>Professional domain email with SPF, DKIM and DMARC authentication.</span></li>
+<li><b>Access</b> <span>Secure hosting and role-based admin access.</span></li>
+<li><b>Privacy</b> <span>A privacy policy and data-retention rules before collecting more data.</span></li>
+<li><b>Claims</b> <span>Medical and technical claims reviewed before publication.</span></li>
+<li><b>IP</b> <span>Proprietary documents protected; any sensitive government information assessed before it is collected.</span></li>
+</ul>
+</div>
+<div>
+<h3>Where O.I.M. fits</h3>
+<div class="tw" style="margin-top:0"><table class="stack">
+<thead><tr><th>Package</th><th>Scope for Tier One</th></tr></thead>
+<tbody>
+<tr><td>Anchor</td><td>Corporate identity, positioning, branding and digital infrastructure</td></tr>
+<tr><td>Harbor</td><td>Custom site, technology pages and institutional inquiries</td></tr>
+<tr><td>Waves</td><td>SEO, GEO, lead generation and digital authority</td></tr>
+<tr><td>Tide</td><td>Demonstrations, photography, video and social media</td></tr>
+<tr><td>Fleet</td><td>Ongoing marketing, technology, automation and analytics</td></tr>
+<tr><td>Horizon</td><td>CRM, institutional development, AI and expansion</td></tr>
+</tbody></table></div>
+<p class="note">All six could apply. Phase them rather than selling every system at once.</p>
+</div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+<section class="sheet nx t1" data-co="t1" data-t="Next: closing">
+<div class="in">
+<button type="button" class="go end" data-go="end"><small>Wrap-up</small><span>The three side by side</span></button>
+<p>How the three opportunities differ, and the first move for each.</p>
+</div>
+<div class="dim"></div>
+</section>
+
+<style>
+.trio{display:grid;gap:24px;margin-top:clamp(28px,5vh,52px)}
+@media (min-width:900px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.trio div{padding-top:18px;border-top:2px solid var(--ac)}
+.trio h3{margin-bottom:10px;font-size:24px}
+.trio p{color:var(--mist)}
+.trio p+p{margin-top:14px;color:var(--ink)}
+.trio p b{display:block;color:var(--ac);font-size:14px}
+.tag{margin-top:clamp(56px,10vh,104px);font:600 clamp(32px,5vw,60px)/1.02 var(--f1);letter-spacing:-.035em;text-wrap:balance}
+.made{margin-top:16px;color:var(--mist)}
+.src{display:grid;gap:24px;margin-top:clamp(40px,7vh,72px);padding-top:24px;border-top:1px solid var(--line)}
+@media (min-width:900px){.src{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.src h3{font-size:16px}
+.src li{padding:3px 0;color:var(--mist);font-size:14px}
+.src a{color:var(--mist)}
+.src a:hover{color:var(--ink)}
+</style>
+<section class="sheet end" id="end" data-co="end" data-t="Closing">
+<div class="in">
+<h2>Three starting points, one principle.</h2>
+<div class="trio">
+<div class="dtm"><h3>DTM Sales &amp; Marketing</h3><p>Modernize and optimize an existing corporate presence.</p><p><b>First move</b> Fix the rep directory and every contact path.</p></div>
+<div class="mm"><h3>Magnetic Medic</h3><p>Develop a storefront into a scalable commercial and institutional sales system.</p><p><b>First move</b> Replace the template legal pages, then build an agency purchasing path.</p></div>
+<div class="t1"><h3>Tier One Systems</h3><p>Establish a corporate and technological digital foundation.</p><p><b>First move</b> Settle the FDA path, then launch a compliant pre-launch site.</p></div>
+</div>
+<p class="tag">Not more marketing. A better foundation.</p>
+<p class="made">Prepared by Ocean In Motion, December 13, 2026. <a href="https://ocean-in-motion.com">ocean-in-motion.com</a></p>
+<p class="note">Based on publicly visible content reviewed December 12–13, 2026. Scores and priorities are qualitative judgments. No internal systems, analytics or accounts were accessed. Legal and regulatory points are flags for professional review, not advice.</p>
+<div class="src">
+<div><h3>DTM Sales &amp; Marketing</h3><ul>
+<li><a href="https://www.dtmrepgroup.com/">Homepage</a></li>
+<li><a href="https://www.dtmrepgroup.com/our-team/">Our Team</a></li>
+<li><a href="https://www.dtmrepgroup.com/our-coverage/">Our Coverage</a></li>
+<li><a href="https://www.dtmrepgroup.com/who-we-serve/">Who We Serve</a></li>
+<li><a href="https://www.dtmrepgroup.com/who-we-are/">About</a></li>
+<li><a href="https://www.policemag.com/news/streamlight-names-144th-marketing-group-law-enforcement-sales-rep-agency-of-the-year">Police Magazine on the 144th Marketing Group award</a></li>
+</ul></div>
+<div><h3>Magnetic Medic</h3><ul>
+<li><a href="https://magneticmedic.com/">Homepage</a></li>
+<li><a href="https://magneticmedic.com/products/magnetic-medic">Kit page</a></li>
+<li><a href="https://magneticmedic.com/policies/refund-policy">Refund policy</a></li>
+<li><a href="https://magneticmedic.com/policies/terms-of-service">Terms of service</a></li>
+<li><a href="https://danasafetysupply.com/Magnetic+Medic/Magnetic+Medic+Pouch+Supplies+or+Kit">Dana Safety Supply listing</a></li>
+<li><a href="https://www.tactical-medicine.com/pages/law-enforcement-vehicle-medical-solutions">Competing dealer’s vehicle kits</a></li>
+<li><a href="https://rescue-essentials.com/pages/contract-sales">Rescue Essentials contract sales</a></li>
+<li><a href="https://www.ftc.gov/news-events/news/press-releases/2021/07/ftc-issues-rule-deter-rampant-made-usa-fraud">FTC Made in USA rule</a></li>
+<li><a href="https://www.dlapiper.com/insights/publications/2026/07/ftc-prioritizes-made-in-the-usa-advertising-rules">2026 FTC enforcement update</a></li>
+<li><a href="https://www.nh.gov/safety/divisions/fstems/ems/bulletins/documents/bulletin27.pdf">New Hampshire EMS counterfeit tourniquet bulletin</a></li>
+</ul></div>
+<div><h3>Tier One Systems</h3><ul>
+<li><a href="https://www.tieronesystems.com/">Website</a></li>
+<li><a href="https://patents.google.com/patent/US20260306755A1/en">Patent application US20260306755A1</a></li>
+<li><a href="https://patents.google.com/patent/US20260174977A1/en">Patent application US20260174977A1</a></li>
+<li><a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPCD/classification.cfm?ID=BSB">FDA blood warmer classification</a></li>
+<li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-300600-commercial-distribution-regard-premarket-notification-section-510k">FDA policy on devices awaiting clearance</a></li>
+<li><a href="https://help.shopify.com/en/manual/payments/shopify-payments/onboarding/eligibility">Shopify Payments eligibility</a></li>
+<li><a href="https://www.hawaiinewsnow.com/2026/11/18/national-push-grows-stock-ambulances-with-blood-use-field/">Hawaii News Now on ambulance blood programs</a></li>
+<li><a href="https://www.boundtree.com/iv-drug-delivery/iv-warmers/qinflow-warrior-blood-and-fluid-warmer-sets/p/group006214">Bound Tree QinFlow listing</a></li>
+<li><a href="https://fda.innolitics.com/device/K211800">QinFlow Warrior clearance record</a></li>
+</ul></div>
+</div>
+</div>
+<div class="dim"></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,main=$('#main'),sheets=$$('.sheet'),hd=$('.hd'),logo=$('.logo'),mark=$('#mark'),ph=$('.ph'),prog=$('.prog'),pill=$('.pill'),tabs=$$('.tabs button'),burst=$('#burst'),wave=$('#wave'),q=$('#q'),res=$('#res');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fly=!reduce;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const acc={dtm:'#86ACFF',mm:'#FF6B5D',t1:'#C4C99F'};
+const names={'':'Overview',dtm:'DTM Sales & Marketing',mm:'Magnetic Medic',t1:'Tier One Systems',end:'Closing'};
+const bursts={dtm:'DTM Sales & Marketing',mm:'Magnetic Medic',t1:'Tier One Systems',end:'Three side by side'};
+let vh=innerHeight,vw=innerWidth,tops=[],hs=[],S=null,E=null,active=null;
+sheets.forEach(s=>{s._in=$('.in',s);s._dim=$('.dim',s);s._ring=$('.ring',s);s._big=$('.big',s);s._p=-1});
+const at=k=>sheets.findIndex(s=>s.id===k);
+const maxY=()=>root.scrollHeight-innerHeight;
+const hh=()=>hd.offsetHeight||64;
+
+function offs(el,anc){let y=0,n=el;while(n&&n!==anc){y+=n.offsetTop;n=n.offsetParent}return n===anc?y:null}
+
+function measure(){
+  vh=innerHeight;vw=innerWidth;
+  let y=0;
+  tops=[];hs=[];
+  for(const s of sheets){const h=s.offsetHeight;s.style.top=Math.min(0,vh-h)+'px';tops.push(y);hs.push(h);y+=h}
+  if(fly){
+    const fs=parseFloat(getComputedStyle(ph).fontSize);
+    mark.style.fontSize=fs+'px';
+    const py=offs(ph,sheets[0])||0;
+    S={x:ph.getBoundingClientRect().left,y:py,fs};
+    const lr=logo.getBoundingClientRect();
+    E={x:lr.left,y:lr.top,fs:parseFloat(getComputedStyle(logo).fontSize)};
+  }
+  const a=active;active=null;
+  update();
+  if(a!==null&&active===a)setActive(a);
+}
+
+function setActive(k){
+  const b=tabs.find(t=>t.dataset.go===k);
+  tabs.forEach(t=>t.setAttribute('aria-current',t===b?'true':'false'));
+  root.style.setProperty('--pc',acc[k]||'#3DBCCA');
+  if(b){pill.style.opacity=1;pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)'}
+  else pill.style.opacity=0;
+}
+
+function update(){
+  const y=scrollY;
+  if(fly&&S){
+    const p=clamp(y/(vh*.5),0,1),e=ease(p);
+    const x=S.x+(E.x-S.x)*e,yy=(S.y-y)*(1-e)+E.y*e,k=1+(E.fs/S.fs-1)*e;
+    mark.style.transform='translate('+x.toFixed(1)+'px,'+yy.toFixed(1)+'px) scale('+k.toFixed(4)+')';
+    const done=p>=1;
+    mark.style.opacity=done?0:1;
+    logo.classList.toggle('on',done);
+  }
+  let cur='';
+  for(let i=0;i<sheets.length;i++){
+    const s=sheets[i];
+    const nt=i+1<sheets.length?tops[i+1]-y:Infinity;
+    const p=reduce?0:clamp(1-nt/vh,0,1);
+    if(p!==s._p){
+      s._p=p;
+      s._in.style.transform=p>0?'scale('+(1-.06*p).toFixed(4)+')':'';
+      if(s._dim)s._dim.style.opacity=(.62*p).toFixed(3);
+      if(s._big)s._big.style.transform=p>0?'translate('+(-7*p).toFixed(2)+'vw,'+(-5*p).toFixed(2)+'vh)':'';
+    }
+    const hide=nt<=0;
+    if(s._hid!==hide){s._hid=hide;s.style.visibility=hide?'hidden':''}
+    if(s._ring&&!reduce&&!hide&&tops[i]-y<vh)s._ring.style.transform='rotate('+((y-tops[i])*.045).toFixed(2)+'deg)';
+    if(tops[i]<=y+vh*.45)cur=s.dataset.co||'';
+  }
+  if(cur!==active){active=cur;setActive(cur)}
+  prog.style.transform='scaleX('+(y/Math.max(1,maxY())).toFixed(4)+')';
+}
+
+let cy=scrollY,ty=scrollY,tw=null,raf=0;
+function run(){if(!raf)raf=requestAnimationFrame(step)}
+function step(now){
+  raf=0;
+  if(tw){const t=Math.min(1,(now-tw.t0)/tw.d);cy=tw.from+(tw.to-tw.from)*ease(t);if(t>=1){tw=null;ty=cy}}
+  else{cy+=(ty-cy)*.09;if(Math.abs(ty-cy)<.5)cy=ty}
+  scrollTo(0,cy);
+  update();
+  if(tw||cy!==ty)run();
+}
+function glide(to,d){
+  to=clamp(Math.round(to),0,maxY());
+  if(reduce){scrollTo(0,to);return}
+  tw={from:scrollY,to,t0:performance.now(),d:d||clamp(520+Math.abs(to-scrollY)*.12,700,1700)};
+  cy=scrollY;ty=to;run();
+}
+addEventListener('wheel',e=>{
+  if(reduce||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(e.target.closest&&e.target.closest('.res'))return;
+  e.preventDefault();
+  if(tw){tw=null;cy=ty=scrollY}
+  if(!raf)cy=ty=scrollY;
+  const d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?vh:1);
+  ty=clamp(ty+d,0,maxY());
+  run();
+},{passive:false});
+let uq=0;
+addEventListener('scroll',()=>{if(!raf){cy=ty=scrollY}if(!uq)uq=requestAnimationFrame(()=>{uq=0;update()})},{passive:true});
+
+function focusHead(k){const s=sheets[at(k)];const h=s&&(s.querySelector('.big')||s.querySelector('h2'));if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+function goTab(k){const i=at(k);if(i<0)return;glide(tops[i]);setTimeout(()=>focusHead(k),reduce?0:900)}
+function expand(k,el){
+  const i=at(k);if(i<0)return;
+  if(reduce){scrollTo(0,tops[i]);focusHead(k);return}
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const R=Math.hypot(Math.max(x,vw-x),Math.max(y,vh-y))+'px';
+  for(const el of [wave,burst]){
+    el.className='burst '+(el===wave?'wave ':'')+k;
+    el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px');el.style.setProperty('--r',R);
+  }
+  $('span',burst).textContent=bursts[k]||'';
+  void burst.offsetWidth;
+  wave.classList.add('on');burst.classList.add('on');
+  setTimeout(()=>{
+    tw=null;cy=ty=tops[i];scrollTo(0,tops[i]);update();
+    wave.classList.add('off');burst.classList.add('off');
+    focusHead(k);
+    setTimeout(()=>{wave.className='burst wave';burst.className='burst'},600);
+  },820);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');
+  if(b){e.preventDefault();if(b.closest('.tabs'))goTab(b.dataset.go);else expand(b.dataset.go,b);return}
+  const a=e.target.closest('a[href^="#"]');
+  if(a){const id=a.getAttribute('href').slice(1),i=at(id);if(i>-1){e.preventDefault();glide(tops[i]);setTimeout(()=>focusHead(id),reduce?0:900)}}
+});
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const idx=$$('main h1,main h2,main h3,main p,main li,main td,main dd').filter(el=>!el.closest('.ring')&&!el.querySelector('p,li,td,dd,h2,h3')&&el.textContent.trim().length>1).map(el=>{const s=el.closest('.sheet');const t=el.textContent.replace(/\s+/g,' ').trim();return{el,s,k:s.dataset.co||'',w:s.dataset.t||'',t,l:t.toLowerCase()}});
+let hits=[],ai=-1,qt=0;
+function closeRes(){res.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
+function search(){
+  const v=q.value.trim().toLowerCase(),terms=v.split(/\s+/).filter(Boolean);
+  if(!terms.length){closeRes();return}
+  hits=idx.filter(o=>terms.every(t=>o.l.includes(t))).slice(0,60);
+  ai=hits.length?0:-1;
+  const rx=new RegExp('('+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  const hl=s=>s.split(rx).map((p,i)=>i%2?'<mark>'+esc(p)+'</mark>':esc(p)).join('');
+  const head=hits.length?hits.length+(hits.length===60?'+':'')+(hits.length===1?' match':' matches'):'No matches. Try another word, such as “pricing”, “email” or “FDA”.';
+  res.innerHTML='<p>'+esc(head)+'</p>'+hits.map((o,i)=>{
+    const p=Math.max(0,o.l.indexOf(terms[0])),a=Math.max(0,p-60),b=Math.min(o.t.length,p+130);
+    const snip=(a?'… ':'')+o.t.slice(a,b)+(b<o.t.length?' …':'');
+    return '<button type="button" role="option" id="r'+i+'" data-i="'+i+'" class="'+(o.k||'end')+(i===ai?' act':'')+'"><small><i></i>'+esc(names[o.k]||'')+' / '+esc(o.w)+'</small><span>'+hl(snip)+'</span></button>';
+  }).join('');
+  res.hidden=false;q.setAttribute('aria-expanded','true');
+  if(ai>-1)q.setAttribute('aria-activedescendant','r0');
+}
+function pick(i){
+  const o=hits[i];if(!o)return;
+  closeRes();q.blur();hd.classList.remove('srch');
+  const si=sheets.indexOf(o.s),e=offs(o.el,o.s);
+  const to=tops[si]+clamp((e===null?0:e)-hh()-32,0,Math.max(0,hs[si]-vh));
+  glide(to);
+  $$('.hit').forEach(x=>x.classList.remove('hit'));
+  o.el.classList.add('hit');
+  setTimeout(()=>o.el.classList.remove('hit'),2800);
+}
+function openSearch(){hd.classList.add('srch');q.focus();q.select();if(q.value.trim())search()}
+q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(search,90)});
+q.addEventListener('focus',()=>{if(q.value.trim())search()});
+q.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    if(!hits.length)return;e.preventDefault();
+    ai=(ai+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
+    $$('button',res).forEach((b,i)=>b.classList.toggle('act',i===ai));
+    const r=$('#r'+ai);if(r)r.scrollIntoView({block:'nearest'});
+    q.setAttribute('aria-activedescendant','r'+ai);
+  }else if(e.key==='Enter'){e.preventDefault();if(ai>-1)pick(ai)}
+  else if(e.key==='Escape'){q.value='';closeRes();q.blur();hd.classList.remove('srch')}
+});
+res.addEventListener('mousedown',e=>e.preventDefault());
+res.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pick(+b.dataset.i)});
+$('.sb').addEventListener('click',openSearch);
+$('.sc').addEventListener('click',()=>{q.value='';closeRes();hd.classList.remove('srch')});
+document.addEventListener('keydown',e=>{
+  const typing=/^(input|textarea|select)$/i.test(document.activeElement.tagName);
+  if((e.key==='/'&&!typing)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openSearch()}
+});
+document.addEventListener('pointerdown',e=>{if(!res.hidden&&!e.target.closest('.res,.sx'))closeRes()});
+
+if(!fly){mark.remove();ph.style.visibility='visible';logo.classList.add('on')}
+measure();
+if(location.hash){const i=at(location.hash.slice(1));if(i>-1)scrollTo(0,tops[i])}
+cy=ty=scrollY;update();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+let mt=0;
+const remeasure=()=>{clearTimeout(mt);mt=setTimeout(measure,120)};
+addEventListener('resize',()=>{if(innerWidth===vw&&Math.abs(innerHeight-vh)<150)return;remeasure()});
+const sizeWatch=new ResizeObserver(remeasure);
+sizeWatch.observe(main);
+}
+</script>
+</body>
+</html>
