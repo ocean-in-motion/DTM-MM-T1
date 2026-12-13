@@ -281,6 +281,8 @@ ins{color:var(--ok);text-decoration:none;font-size:.85em}
 
 .figs strong{font-size:clamp(34px,4.2vw,58px)}
 
+.sheet~.sheet{margin-top:45vh}
+
 </style>
 </head>
 <body>
@@ -1142,7 +1144,7 @@ function measure(){
   vh=innerHeight;vw=innerWidth;
   let y=0;
   tops=[];hs=[];
-  for(const s of sheets){const h=s.offsetHeight;s.style.top=Math.min(0,vh-h)+'px';tops.push(y);hs.push(h);y+=h}
+  for(const s of sheets){y+=parseFloat(getComputedStyle(s).marginTop)||0;const h=s.offsetHeight;s.style.top=Math.min(0,vh-h)+'px';tops.push(y);hs.push(h);y+=h}
   for(const s of sheets)if(s._devs)for(const d of s._devs){const w=d.scr.clientWidth;d.on=w>0;if(!d.on)continue;d.s=w/d.mk.offsetWidth;d.d=Math.max(0,d.mk.offsetHeight*d.s-d.scr.clientHeight);d.p=-1}
   if(fly){
     const fs=parseFloat(getComputedStyle(ph).fontSize);
