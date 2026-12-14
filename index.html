@@ -301,6 +301,55 @@ ins{color:var(--ok);text-decoration:none;font-size:.85em}
 
 .tiles.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 
+/* v3: folded next card, lead pages, triangle, package fit */
+.nxt{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:clamp(40px,8vh,88px);padding-top:clamp(24px,4vh,36px);border-top:1px solid var(--line)}
+.nxt .go{width:clamp(150px,15vw,190px)}
+.nxt .go span{padding:0 12px;font-size:clamp(20px,2vw,26px)}
+.nxt p{max-width:40ch;color:var(--mist);font-size:clamp(16px,1.4vw,18px)}
+.snip .swt{display:inline-block;width:22px;height:22px;margin-right:10px;border:1px solid var(--line);border-radius:6px;vertical-align:middle}
+.chips li.miss{border-style:dashed;border-color:color-mix(in srgb,var(--bad) 60%,transparent);color:var(--mist)}
+.chips li.miss::before{content:"×";margin-right:7px;color:var(--bad);font-weight:700}
+.chips li.ok::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--ok);vertical-align:middle}
+.chips.on li{border-color:color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.chips.pk li{color:var(--ac);font-weight:600}
+.cols.bi{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+.bi figure{margin:0}
+.bi figcaption{margin-top:14px;color:var(--mist);font-size:14px;text-align:center;text-wrap:balance}
+.bi figcaption .see{margin-left:8px}
+.bi-t{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+.bi-t .fr{fill:rgba(232,240,242,.05);stroke:var(--line);stroke-width:1.2}
+.bi-t .b{fill:transparent;stroke:var(--line);stroke-width:1.2}
+.bi-t .b.on{fill:color-mix(in srgb,var(--ac) 26%,transparent);stroke:var(--ac)}
+.bi-t text{font:600 14px var(--f2);fill:var(--mist);text-anchor:middle;dominant-baseline:middle}
+.bi-t text.on{fill:var(--ink)}
+.bi-t text.sm{font-size:12px}
+.bi-t text.s{font-size:13px;letter-spacing:.03em;fill:var(--ink);opacity:.75}
+.reads{display:grid;gap:14px}
+.read{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px 20px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:16px}
+.read>.lgx{grid-row:span 2;height:60px;background-position:center}
+.read small,.lead small{display:block;margin-bottom:8px;color:var(--mist);font-size:13px;font-weight:600}
+.flow.eng{margin-top:clamp(24px,4vh,40px)}
+.leads{display:grid;gap:14px;margin-top:clamp(24px,4vh,40px)}
+.lead{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.15fr);gap:16px 28px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:18px}
+.lead>.lgx{height:60px;background-position:center}
+.pkg .fit{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pkg .fit li{display:grid;gap:6px;align-content:start}
+.pkg .fit .lgx{height:26px;background-position:left center}
+.pkg .fit .lv{padding:6px 4px;border-radius:9px;font:600 12px/1.25 var(--f2)}
+@media (max-width:1000px){.lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lead>.lgx{grid-column:1/-1;width:120px;background-position:left center}}
+@media (max-width:900px){.cols.bi{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:minmax(0,1fr)}.read>.lgx{grid-row:auto;width:120px;height:52px;background-position:left center}}
+@media (max-width:640px){.lead{grid-template-columns:minmax(0,1fr)}.nxt{justify-content:center;text-align:center}.nxt p{margin:0 auto}}
+
+/* v3 polish */
+.chips li.miss{text-decoration:none}
+.vs+h3{margin-top:clamp(24px,4vh,40px)}
+.cols.mid{align-items:center}
+.serp .ds{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.sheet .figs strong{font-size:clamp(32px,3.2vw,46px)}
+.flow li:last-child{margin-right:0}
+.cols.mid .door{min-height:190px}
+@media (max-width:600px){.flow.eng{flex-direction:row;align-items:center;gap:12px 0}.flow.eng li{margin-right:30px}.flow.eng li:not(:last-child)::after{content:"→";left:auto;right:-22px;top:auto}}
+
 </style>
 </head>
 <body>
@@ -374,7 +423,7 @@ ins{color:var(--ok);text-decoration:none;font-size:.85em}
 <button type="button" class="sb" aria-label="Search the findings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
 <button type="button" class="sc" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </header>
-<div class="pgn" aria-hidden="true"><b>1</b> / <span>33</span></div>
+<div class="pgn" aria-hidden="true"><b>1</b> / <span>24</span></div>
 <div id="res" class="res" role="listbox" aria-label="Search results" hidden></div>
 <div id="mark" class="mark" aria-hidden="true">O.I.M.</div>
 <div id="wave" class="burst wave" aria-hidden="true"></div>
@@ -413,14 +462,14 @@ h1{position:relative;max-width:17ch;font-size:clamp(32px,4.8vw,52px)}
 <svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="rh" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#rh" textLength="2740" lengthAdjust="spacing">Representation / Infrastructure / Growth / Representation / Infrastructure / Growth / </textPath></text></svg>
 <div class="fade"></div>
 <div class="ph" aria-hidden="true">O.I.M.</div>
-<p class="by">Ocean In Motion<br>Public website findings, December 13, 2026</p>
+<p class="by">Ocean In Motion<br>Public website findings, December 14, 2026</p>
 <h1>What does a buyer see at first look?</h1>
-<p class="lede">We looked at the public websites of DTM Sales &amp; Marketing, Magnetic Medic and Tier One Systems. Each has real strengths. Here is what we noticed, the questions we’d like to ask, a first look at a website for Tier One, and what O.I.M. could do next.</p>
+<p class="lede">We looked at the public websites of DTM Sales &amp; Marketing, Magnetic Medic and Tier One Systems. Each has real strengths. Here’s what we noticed, what we’d ask, and how O.I.M. could help each one bring in more leads.</p>
 <ol class="toc">
 <li><button type="button" class="dtm" data-go="dtm"><span class="tlg L-dtm" aria-hidden="true"></span><span class="nm">DTM Sales &amp; Marketing</span> <span class="fo">Modernize and optimize an existing corporate presence.</span> <span class="bf"><b>First question</b> Are the rep email links reaching the right inboxes?</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
 <li><button type="button" class="mm" data-go="mm"><span class="tlg L-mm" aria-hidden="true"></span><span class="nm">Magnetic Medic</span> <span class="fo">Develop a storefront into a scalable commercial and institutional sales system.</span> <span class="bf"><b>First question</b> Are the refund policy and terms final versions?</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
 <li><button type="button" class="t1" data-go="t1"><span class="tlg L-t1" aria-hidden="true"></span><span class="nm">Tier One Systems</span> <span class="fo">Establish a corporate and technological digital foundation.</span> <span class="bf"><b>The plan</b> A custom company website, with a first look inside.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
-<li><button type="button" class="end" data-go="end"><span class="tlg oimt" aria-hidden="true">O.I.M.</span><span class="nm">What’s next</span> <span class="fo">What O.I.M. can fix, build and grow for each company.</span> <span class="bf"><b>Start with</b> A conversation, then a phased proposal.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
+<li><button type="button" class="end" data-go="end"><span class="tlg oimt" aria-hidden="true">O.I.M.</span><span class="nm">What’s next</span> <span class="fo">Turn each website into an asset that brings in leads.</span> <span class="bf"><b>Start with</b> A conversation, then a phased proposal.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
 </ol>
 </div>
 <div class="dim"></div>
@@ -507,61 +556,42 @@ td:first-child{font-weight:600}
 <section class="sheet dtm" data-co="dtm" data-t="Contact paths">
 <div class="in">
 <h2>Are inquiries reaching the right people?</h2>
-<p class="sub">On December 13, 2026, several email links on the rep pages opened a different inbox than the address shown on screen. There may be a good reason, so we’d like to ask.</p>
-<div class="routes"><div class="rh" aria-hidden="true"><span>Email shown on the page</span><span></span><span>Where the link actually goes</span></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>A Fleet rep’s address<small>Alabama and Mississippi, two links</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span>Another rep’s inbox</span></p></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>A Vice Principal’s address<small>One of three links</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span>An address listed nowhere on the site</span></p></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>A Northeast rep’s address<small>Three links</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span>An inbox on another company’s domain</span></p></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact Us<small>On every page we checked</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>“mangers@dtmrepgroup.com”</span></p></div></div>
-<div class="rq"><p class="q">Are these routed on purpose, for example to a manager or a partner? If not, each link can point to the address shown.</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the coverage page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the team page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-<div class="tiles t3"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><b>Two listings</b> <span>One rep’s email differs between the team and coverage pages, and another’s phone shows two area codes (865 and 856).</span><p class="q">Which details are current?</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><b>Outside addresses</b> <span>Some reps use Gmail or a partner company’s address.</span><p class="q">Is that by choice, or should inquiries come to DTM addresses?</p><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg><b>Contact page</b> <span>The page has a form, but no phone number or address.</span><p class="q">Who receives the form, and has it been tested recently?</p><a class="see" href="https://www.dtmrepgroup.com/contact/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
-<p class="why"><b>Why we ask.</b> Reps are typically paid on sales in their territory, so an inquiry that lands in the wrong inbox can become a lost sale that nobody hears about.</p>
+<p class="sub">Several email links open a different inbox than the address shown. There may be a reason, so we’d like to ask.</p>
+<div class="routes"><div class="rh" aria-hidden="true"><span>Email shown on the page</span><span></span><span>Where the link actually goes</span></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>A Fleet rep’s address<small>Two listings: Alabama–Mississippi and Louisiana</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span>Another rep’s inbox</span></p></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>A Vice Principal’s address<small>One of three links</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg><span>An address listed nowhere on the site</span></p></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>A Northeast rep’s address<small>Three links</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span>An inbox on another company’s domain</span></p></div><div class="route"><p class="from"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact Us<small>On every page we checked</small></span></p><span class="wcell" aria-hidden="true"><svg class="wire" viewBox="0 0 200 40" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M2 20H198"/></svg><i class="xm"></i></span><p class="to"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>“mangers@dtmrepgroup.com”</span></p></div></div>
+<div class="rq"><p class="q">Are these routed on purpose? If not, each link can point to the address shown.</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the coverage page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the team page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+<div class="tiles t3"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><b>Two listings</b> <span>One rep’s email and another’s phone number differ between the team and coverage pages.</span><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><b>Outside addresses</b> <span>Some reps use Gmail or a partner company’s address.</span><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg><b>Contact page</b> <span>A form, but no phone number or address.</span><a class="see" href="https://www.dtmrepgroup.com/contact/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+<p class="why"><b>Why we ask.</b> Reps earn commission on sales in their territory, so a misrouted inquiry can become a lost sale.</p>
 </div>
 <div class="dim"></div>
 </section>
 <section class="sheet dtm" data-co="dtm" data-t="Scorecard">
 <div class="in">
 <h2>How much work is the site doing today?</h2>
-<p class="sub">Our first impression from the public site, scored out of 10. It’s a starting point for conversation, not a verdict. Red marks a score of 2 or below.</p>
+<p class="sub">Our first impression of the public site, out of 10. A starting point, not a verdict.</p>
 <div class="gauges"><div class="g" style="--off:50"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="5">5</span><small>/10</small></b> <span>Brand positioning</span></div><div class="g" style="--off:60"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="4">4</span><small>/10</small></b> <span>Website structure</span></div><div class="g" style="--off:60"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="4">4</span><small>/10</small></b> <span>Navigation</span></div><div class="g" style="--off:60"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="4">4</span><small>/10</small></b> <span>Credibility presentation</span></div><div class="g" style="--off:70"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="3">3</span><small>/10</small></b> <span>Inquiry experience</span></div><div class="g" style="--off:70"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="3">3</span><small>/10</small></b> <span>SEO content depth</span></div><div class="g lo" style="--off:80"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="2">2</span><small>/10</small></b> <span>GEO content readiness</span></div><div class="g lo" style="--off:80"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="2">2</span><small>/10</small></b> <span>Content infrastructure</span></div><div class="g lo" style="--off:80"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="2">2</span><small>/10</small></b> <span>Visible sales integration</span></div><div class="g lo" style="--off:90"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="1">1</span><small>/10</small></b> <span>Visible automation</span></div></div>
-<div class="cols">
-<p class="why"><b>Our read.</b> The site works mainly as an informational resource. Does that match what DTM wants from it?</p>
-<p class="why"><b>Where we’d start.</b> Confirming the public information first, then the site structure, before any automation or new marketing.</p>
-</div>
-<p class="note">Qualitative judgments from public content only. We haven’t seen internal systems, traffic or results.</p>
+<p class="why"><b>Our read.</b> The site works mainly as an information page. Should it also bring in leads?</p>
+<p class="note">Judgments from public content only. Red marks a score of 2 or below.</p>
 </div>
 <div class="dim"></div>
 </section>
 <section class="sheet dtm" data-co="dtm" data-t="Details to ask about">
 <div class="in">
 <h2>A few details we’d like to ask about.</h2>
-<div class="annos"><div class="anno"><p class="snip"><span class="lbl">Homepage heading</span>THE DTM <span class="sq">COMMITTMENT</span></p><p>The main heading spells commitment with two t’s.</p><p class="q">Should it read “Commitment”?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Team page job title</span><span class="code">CFjOe</span></p><p>One job title reads “CFjOe”, possibly a playful take on CFO.</p><p class="q">Is it intentional? Buyers who don’t know the joke may read it as a typo.</p><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Team page</span><span class="code n">22 people</span><span class="code n">14 without a title</span><span class="code n">no photos</span></p><p>Most people show only a name, phone number and email.</p><p class="q">Would titles and headshots help buyers know who they’re talking to?</p><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Coverage map</span><span class="pair"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><span class="miss">Virginia</span></p><p>The same map image appears twice. Virginia is shaded with the Northeast but isn’t named in any list.</p><p class="q">Is Virginia covered, and by whom?</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Region tabs</span><span class="code">TALO</span><span class="code">MINK</span></p><p>Two region tabs use in-house names, and three Tactical reps all list California and Nevada.</p><p class="q">Would plain region names help? Who should a California agency call?</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Coverage page</span><span class="code n">Not on team page</span><span class="code n">WA, OR under Northeast</span></p><p>One rep on the coverage page isn’t on the team page, and Washington and Oregon sit under Northeast.</p><p class="q">Are these listings current?</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Homepage link</span><span class="dead">Nationwide Presence</span><svg class="ic bad" aria-hidden="true"><use href="#i-linkoff"/></svg></p><p>The paragraph under Nationwide Presence is a link that goes nowhere.</p><p class="q">Should it lead somewhere, such as the coverage map?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Homepage photos</span><span class="pair"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><span class="code">alt=""</span></p><p>None of the six homepage images has a description for search engines or screen readers.</p><p class="q">Are these stock photos, or DTM’s own?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno wide"><div class="serp"><span class="lbl">Page title as search engines read it</span><span class="u">dtmrepgroup.com</span><span class="t">DTM Sales &amp; Marketing | PROVIDING THE HIGHEST QUALITY LAW ENFORCEMENT AND COMMERCIAL FLEET PRODUCTS FOR A SAFER TOMORROW.</span><span class="d">Meta description: none</span></div><p>The page title is an all-caps slogan, and there’s no search description.</p><p class="q">Would a plainer title and a short description help buyers find DTM?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Footer</span><span class="miss">Privacy</span><span class="miss">Terms</span><span class="miss">©</span><span class="miss">Social</span></p><p>The site has no privacy policy, terms, copyright line or social links, and lists 22 direct phone numbers and emails.</p><p class="q">Are there social accounts or policies we should link?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
-<h3>One idea: a single directory</h3>
-<div class="hub"><div class="hub-c"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><b>One rep record</b> <span>Name, role, division, territory and approved contact</span></div><svg class="fan" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M0 75C50 75 50 22 100 22"/><path class="draw" pathLength="1" d="M0 75H100"/><path class="draw" pathLength="1" d="M0 75C50 75 50 128 100 128"/></svg><div class="hub-o"><span><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Coverage map</span><span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Team page</span><span><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Coverage lists</span></div></div>
-<p class="note">One record per rep could feed the map, the team page and the coverage lists, so one change updates every page.</p>
+<div class="annos"><div class="anno"><p class="snip"><span class="lbl">Homepage heading</span>THE DTM <span class="sq">COMMITTMENT</span></p><p class="q">Should it read “Commitment”?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Team page job title</span><span class="code">CFjOe</span></p><p>Possibly a playful take on CFO.</p><p class="q">Keep it? Buyers who don’t know the joke may read a typo.</p><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Team page</span><span class="code n">22 people</span><span class="code n">14 without a title</span><span class="code n">no photos</span></p><p class="q">Would titles and headshots help buyers?</p><a class="see" href="https://www.dtmrepgroup.com/our-team/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Coverage map and tabs</span><span class="pair"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg></span><span class="miss">Virginia</span><span class="code">TALO</span><span class="code">MINK</span></p><p>The map appears twice, and Virginia is shaded but not named.</p><p class="q">Who covers Virginia? Would plain region names help?</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Coverage listings</span><span class="code n">Not on team page</span><span class="code n">WA, OR under Northeast</span><span class="code n">3 reps for CA, NV</span></p><p class="q">Are these current? Who should a California agency call?</p><a class="see" href="https://www.dtmrepgroup.com/our-coverage/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Homepage link</span><span class="dead">Nationwide Presence</span><svg class="ic bad" aria-hidden="true"><use href="#i-linkoff"/></svg></p><p class="q">This link goes nowhere. Should it lead to the coverage map?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno wide"><div class="serp"><span class="lbl">Homepage, as search engines read it</span><span class="u">dtmrepgroup.com</span><span class="t">DTM Sales &amp; Marketing | PROVIDING THE HIGHEST QUALITY LAW ENFORCEMENT AND COMMERCIAL FLEET PRODUCTS FOR A SAFER TOMORROW.</span><span class="ds"><span class="d">Meta description: none</span><span class="d">Photos described: 0 of 6</span><span class="d">Free stock photos: 4</span></span></div><p class="q">Would a plainer title, a short description and DTM’s own photos help buyers find DTM?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Footer</span><span class="miss">Privacy</span><span class="miss">Terms</span><span class="miss">©</span><span class="miss">Social</span></p><p class="q">Are there social accounts or policies we should link?</p><a class="see" href="https://www.dtmrepgroup.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
 </div>
 <div class="dim"></div>
 </section>
-<section class="sheet dtm" data-co="dtm" data-t="Brand direction">
+<section class="sheet dtm" data-co="dtm" data-t="Brand and market">
 <div class="in">
 <h2>Could the former-officer story lead?</h2>
-<div class="cols w">
-<div class="big-stat"><strong>More than half</strong><span>of the team is retired or former law enforcement, according to the Who We Serve page. The homepage mentions it once, and the About page doesn’t mention it.</span><a class="see" href="https://www.dtmrepgroup.com/who-we-serve/" target="_blank" rel="noopener">See Who We Serve<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
-<div class="doors"><div class="door"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><small>For manufacturers choosing a rep group</small><b>Represent your product</b> <span>Territory reach, relationships, brands already carried, results</span></div><div class="door"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><small>For agencies, dealers and distributors</small><b>Find your rep</b> <span>Who covers their state, which products DTM handles, how to reach that rep today</span></div></div>
+<div class="cols w mid">
+<div class="big-stat"><strong>More than half</strong><span>of the team is retired or former law enforcement, per Who We Serve. The homepage mentions it once.</span><a class="see" href="https://www.dtmrepgroup.com/who-we-serve/" target="_blank" rel="noopener">See Who We Serve<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+<div class="doors"><div class="door"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><small>For manufacturers</small><b>Represent your product</b> <span>Reach, relationships and brands carried</span></div><div class="door"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><small>For agencies and dealers</small><b>Find your rep</b> <span>Who covers their state, and how to reach them</span></div></div>
 </div>
-<h3>Ideas to explore</h3>
-<div class="tiles t5"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><b>Photography</b> <span>Reps with agencies, trade-show booths, upfitted fleet vehicles and matching team portraits.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><b>Territory finder</b> <span>A pick-your-state map that shows the Fleet and Tactical rep for each state, in plain state names.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><b>Line card</b> <span>The brands DTM represents, grouped by Fleet and Tactical, shown with each maker’s permission.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg><b>Voice</b> <span>A senior sales executive briefing a client, with statements a buyer can check, such as “Fleet and Tactical reps in every region since 2012.”</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>Story</b> <span>Why DTM started in 2012, and how former officers came to represent the gear they once carried.</span></div></div>
-</div>
-<div class="dim"></div>
-</section>
-<section class="sheet dtm" data-co="dtm" data-t="Market">
-<div class="in">
-<h2>How do nearby competitors present themselves?</h2>
-<div class="tiles t2"><div class="tile hl"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><b>144th Marketing Group</b> <span>A public-safety rep agency in Peachtree City, Georgia, named Streamlight’s 2025 Law Enforcement Sales Rep Agency of the Year for its Southeast sales, announced in March 2026. DTM covers the same Southeast states.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>KMR Group</b> <span>Publishes a detailed company history that makes its people’s experience visible.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><b>Fleet Reps</b> <span>Shows a clear fleet specialization, with navigation built for manufacturers.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><b>Existing listings</b> <span>DTM already appears in OTOA and Florida Police Chiefs Association exhibitor directories. Matching company facts across them help search engines and AI tools describe DTM accurately.</span></div></div>
-<p class="note">Benchmarks compare public communication, not company quality, market share or sales performance.</p>
-</div>
-<div class="dim"></div>
-</section>
-<section class="sheet nx dtm" data-co="dtm" data-t="Next: Magnetic Medic">
-<div class="in">
-<button type="button" class="go mm" data-go="mm"><small>Next company</small><span>Magnetic Medic</span></button>
-<p>A strong, differentiated product, and a few store questions.</p>
+<h3>How nearby competitors show up</h3>
+<div class="tiles t2"><div class="tile hl"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><b>144th Marketing Group</b> <span>Peachtree City, Georgia. Streamlight’s 2025 Law Enforcement Sales Rep Agency of the Year, covering most of the same Southeast states as DTM.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>KMR Group</b> <span>Tells its founder’s story: a former officer in law enforcement sales since 1979.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><b>Fleet Reps</b> <span>A clear fleet specialty, with a menu built for manufacturers.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><b>Existing listings</b> <span>DTM is listed by OTOA and the Florida Police Chiefs Association. Matching facts across listings help search and AI tools.</span></div></div>
+<p class="note">Benchmarks compare public presentation, not quality or sales.</p>
+<div class="nxt"><button type="button" class="go mm" data-go="mm"><small>Next company</small><span>Magnetic Medic</span></button><p>A strong, differentiated product, and a few store questions.</p></div>
 </div>
 <div class="dim"></div>
 </section>
@@ -579,98 +609,61 @@ td:first-child{font-weight:600}
 <div class="in">
 <h2>Are the policy pages final?</h2>
 <div class="papers"><div class="paper"><b>Refund policy</b><i class="ln"></i><i class="ln m"></i><mark>[INSERT RETURN ADDRESS]</mark><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln m"></i></div><div class="paper"><b>Terms of service</b><i class="ln"></i><mark>My Store</mark><i class="ln s"></i><i class="ln"></i><mark>[LINK]</mark><i class="ln m"></i><mark>Note to merchant</mark><i class="ln"></i></div></div>
-<p class="note">Highlighted: template text currently on the refund policy and terms pages.</p>
-<div class="tiles t3"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Refund policy</b> <span>It still says “[INSERT RETURN ADDRESS]”, uses wording written for clothing and flowers, sends returns to a Gmail address, and allows no returns on sale items.</span><p class="q">Is a final version in progress?</p><a class="see" href="https://magneticmedic.com/policies/refund-policy" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Terms of service</b> <span>The company is called “My Store” 23 times, four links are blank, a note to the merchant remains, and no state is named.</span><p class="q">Who should we work with on the final wording?</p><a class="see" href="https://magneticmedic.com/policies/terms-of-service" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile bad"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><b>Terms, Section 3</b> <span>Purchases are limited to personal or household use, with no commercial resale.</span><p class="q">Does that fit your sales to agencies and dealers?</p><a class="see" href="https://magneticmedic.com/policies/terms-of-service" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
-<p class="why"><b>Our suggestion.</b> Write both pages for medical gear, and have a lawyer review the final text.</p>
+<p class="note">Highlighted: template text on the refund policy and terms pages.</p>
+<div class="tiles t3"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Refund policy</b> <span>Still says “[INSERT RETURN ADDRESS]”, uses clothing-store wording and sends returns to Gmail.</span><a class="see" href="https://magneticmedic.com/policies/refund-policy" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Terms of service</b> <span>Calls the company “My Store” 23 times, with blank links and no state named.</span><a class="see" href="https://magneticmedic.com/policies/terms-of-service" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile bad"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><b>Terms, Section 3</b> <span>Limits purchases to personal or household use, with no resale.</span><a class="see" href="https://magneticmedic.com/policies/terms-of-service" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+<div class="rq"><p class="q">Is a final version in progress? Does Section 3 fit sales to agencies and dealers?</p></div>
+<p class="why"><b>Our suggestion.</b> Write both pages for medical gear, and have a lawyer review them.</p>
 </div>
 <div class="dim"></div>
 </section>
 <section class="sheet mm" data-co="mm" data-t="Scorecard">
 <div class="in">
 <h2>Does the storefront match the product?</h2>
-<p class="sub">Our first impression from the public site, scored out of 10. It’s a starting point for conversation, not a verdict. Red marks a score of 2 or below.</p>
+<p class="sub">Our first impression of the public site, out of 10. A starting point, not a verdict.</p>
 <div class="gauges"><div class="g" style="--off:20"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="8">8</span><small>/10</small></b> <span>Product concept and differentiation</span></div><div class="g" style="--off:50"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="5">5</span><small>/10</small></b> <span>Brand representation</span></div><div class="g" style="--off:50"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="5">5</span><small>/10</small></b> <span>E-commerce sales presentation</span></div><div class="g" style="--off:60"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="4">4</span><small>/10</small></b> <span>Website content and structure</span></div><div class="g" style="--off:60"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="4">4</span><small>/10</small></b> <span>Trust and credibility</span></div><div class="g" style="--off:70"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="3">3</span><small>/10</small></b> <span>SEO and GEO readiness</span></div><div class="g" style="--off:70"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="3">3</span><small>/10</small></b> <span>Customer education</span></div><div class="g lo" style="--off:80"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" pathLength="100"/></svg><b><span data-count="2">2</span><small>/10</small></b> <span>Institutional sales infrastructure</span></div></div>
-<div class="cols">
-<p class="why"><b>Our read.</b> A strong product idea, with a store that hasn’t caught up yet. Does that match how you see it?</p>
-<p class="why"><b>Where we’d start.</b> The professional basics and a way for agencies to buy, before spending heavily on ads.</p>
-</div>
-<p class="note">Qualitative assessment from public content only. CRM, automation, security, analytics and finances weren’t assessed.</p>
+<p class="why"><b>Our read.</b> A strong product, with a store that hasn’t caught up yet. Does that match how you see it?</p>
+<p class="note">Judgments from public content only. Red marks a score of 2 or below.</p>
 </div>
 <div class="dim"></div>
 </section>
 <section class="sheet mm" data-co="mm" data-t="Store details">
 <div class="in">
-<h2>A few store details to ask about.</h2>
-<div class="annos"><div class="anno"><p class="snip"><span class="lbl">Homepage link</span><span class="code">/products/truama-kit</span><span class="b404">404</span></p><p>The Medical Contents picture on the homepage links to a page that doesn’t exist.</p><p class="q">Should it point to the Medical Contents page?</p><a class="see" href="https://magneticmedic.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Kit page vs. link preview</span><span class="price">$225</span><span class="neq">vs</span><span class="price old">$135</span></p><p>Link previews show $135, the price without medical contents. The page opens at $225 with contents.</p><p class="q">Which price should previews show: the full kit, or “from $135”?</p><a class="see" href="https://magneticmedic.com/products/magnetic-medic" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Mass Casualty Pack</span><span class="sale">Sale</span><span class="price">$120</span></p><p>A Sale label shows on the $120 pack. The discount belongs to the bundle option: the pack plus four kits for $918, down from $1,020.</p><p class="q">Should the label show only on the bundle? Sale items can’t be returned under the current policy.</p><a class="see" href="https://magneticmedic.com/products/mcp-mass-casualty-pack" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Spelling</span><span class="sq">Invididual</span> <span class="sq">Cosures</span></p><p>On the Medical Contents and Velcro Closures pages. “Velcro” is also a trademarked brand name.</p><p class="q">Want these corrected, and should “hook-and-loop” replace “Velcro”?</p><a class="see" href="https://magneticmedic.com/products/medical-kit" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Kit page</span><span class="miss">magnet strength</span><span class="miss">size</span><span class="miss">weight</span></p><p>The kit page doesn’t list magnet strength, size or weight, and the six-item contents list lives on the Medical Contents page.</p><p class="q">Can we add these? Agency buyers usually compare specs.</p><a class="see" href="https://magneticmedic.com/products/magnetic-medic" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Email</span><span class="code">info@</span><span class="code">contact@</span><span class="code">Gmail</span></p><p>Agencies are pointed to info@, privacy questions to contact@, and returns to a Gmail address.</p><p class="q">Which inbox should customers use?</p><a class="see" href="https://magneticmedic.com/policies/privacy-policy" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
-<h3>The lineup</h3>
-<div class="prices"><div><b>$<span data-count="225">225</span></b> <span>Magnetic Medic Kit, with medical contents ($135 without)</span></div><div><b>$<span data-count="120">120</span></b> <span>Mass Casualty Pack, pack only</span></div><div><b>$<span data-count="110">110</span></b> <span>Medical Contents refill, no pouch</span></div><div><b>$<span data-count="8">8</span></b> <span>Velcro Closures</span></div></div>
-<p class="note">Prices shown on the public site on December 13, 2026.</p>
+<h2>A few store details and claims to ask about.</h2>
+<div class="annos"><div class="anno"><p class="snip"><span class="lbl">Homepage link</span><span class="code">/products/truama-kit</span><span class="b404">404</span></p><p class="q">The Medical Contents link leads nowhere. Point it to the right page?</p><a class="see" href="https://magneticmedic.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Kit price in link previews</span><span class="price">$225</span><span class="neq">vs</span><span class="price old">$135</span></p><p>The page’s link-preview data lists $135, the price without contents.</p><p class="q">Which price should previews show?</p><a class="see" href="https://magneticmedic.com/products/magnetic-medic" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Ranger Green, no contents</span><span class="swt" style="background:#4A563D"></span><span class="price">$225</span></p><p>The other three colors cost $135 without contents.</p><p class="q">Is $225 intended for Ranger Green?</p><a class="see" href="https://magneticmedic.com/products/magnetic-medic" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Mass Casualty Pack</span><span class="sale">Sale</span><span class="price">$120</span></p><p>The discount is on the four-kit bundle: $918, down from $1,020.</p><p class="q">Show the Sale label only on the bundle?</p><a class="see" href="https://magneticmedic.com/products/mcp-mass-casualty-pack" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Spelling</span><span class="sq">Invididual</span> <span class="sq">Cosures</span></p><p class="q">Correct these? And are the closures genuine VELCRO® Brand, or “hook-and-loop”?</p><a class="see" href="https://magneticmedic.com/products/medical-kit" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="anno"><p class="snip"><span class="lbl">Kit page</span><span class="miss">magnet strength</span><span class="miss">size</span><span class="miss">weight</span></p><p class="q">Can we add specs? Agency buyers compare them.</p><a class="see" href="https://magneticmedic.com/products/magnetic-medic" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+<h3>Three claims we’d like to understand</h3>
+<div class="stamps"><div class="stamp"><span class="st">Made in USA</span><p>The homepage says everything is made and ships from Phoenix.</p><p class="q">Which parts are made in Phoenix? The kit includes other makers’ medical items.</p><a class="see" href="https://magneticmedic.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="stamp"><span class="st">Patent pending</span><p>Stated on the kit page.</p><p class="q">When was it filed, and is it still pending?</p><a class="see" href="https://magneticmedic.com/products/magnetic-medic" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="stamp"><span class="st">Genuine components</span><p>Counterfeit tourniquets have been reported.</p><p class="q">Do the components come through authorized distributors?</p><a class="see" href="https://magneticmedic.com/products/medical-kit" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+<p class="note">Questions for your own advisers, not legal advice.</p>
 </div>
 <div class="dim"></div>
 </section>
-<section class="sheet mm" data-co="mm" data-t="Claims">
-<div class="in">
-<h2>Three claims we’d like to understand.</h2>
-<div class="stamps"><div class="stamp"><span class="st">Made in USA</span><p>The homepage says everything is made and ships from Phoenix, AZ, with a Made in USA emblem, and the kit page says “Made in the USA.”</p><p class="q">Which parts are made in Phoenix? The kit also holds medical items from other makers.</p><a class="see" href="https://magneticmedic.com/" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="stamp"><span class="st">Patent pending</span><p>The kit page says “PATENT PENDING.”</p><p class="q">When was it filed, and is it still pending?</p><a class="see" href="https://magneticmedic.com/products/magnetic-medic" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="stamp"><span class="st">Genuine components</span><p>Agency buyers often ask where tourniquets and dressings come from, because counterfeit tourniquets have been reported.</p><p class="q">Do the kit’s components come through authorized distributors?</p><a class="see" href="https://magneticmedic.com/products/medical-kit" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
-<p class="note">Why we ask: the FTC has specific rules for Made in USA wording, and patent filings have deadlines. These are questions for your own advisers, not legal advice.</p>
-</div>
-<div class="dim"></div>
-</section>
-<section class="sheet mm" data-co="mm" data-t="Market">
+<section class="sheet mm" data-co="mm" data-t="Market and agency buying">
 <div class="in">
 <h2>How does $225 compare?</h2>
 <div class="cols w">
 <div>
 <h3>Vehicle trauma kits by price</h3>
 <ul class="bars"><li class="o"><span>Enhanced hard-case kit</span><i style="--v:100%"></i><b>$399</b></li><li class="o"><span>Multi-patient response kit</span><i style="--v:97.7%"></i><b>$389.99</b></li><li><span>Magnetic Medic, direct</span><i style="--v:56.4%"></i><b>$225</b></li><li><span>Magnetic Medic at Dana, shipped</span><i style="--v:53.9%"></i><b>$215</b></li><li class="o"><span>Patrol vehicle trauma kit</span><i style="--v:49.9%"></i><b>$199</b></li><li class="o"><span>Vehicle headrest kit</span><i style="--v:47.6%"></i><b>$189.99</b></li></ul>
-<p class="note">Grey bars are competing kits on one public-safety dealer’s page; colored bars are Magnetic Medic. List prices, December 2026.</p>
+<p class="note">Grey: competing kits on one public-safety dealer’s page. List prices, December 2026.</p>
 </div>
-<div>
-<h3>Fleet math</h3>
-<div class="eq"><span><b data-count="40">40</b><small>patrol cars</small></span><i>×</i><span><b>$<span data-count="225">225</span></b><small>per kit</small></span><i>=</i><span class="r"><b>$<span data-count="9000">9,000</span></b><small>one department’s order</small></span></div>
-<div class="tiles t1"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><b>The dealer</b> <span>Dana Safety Supply, an emergency-vehicle outfitter with 30+ locations, lists the kit at $215 with shipping included and a 3–5 week lead time. A department comparing prices may see a better deal there than direct.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b>How rivals sell</b> <span>Competing dealers pitch departments with outcomes, such as officers arriving about five minutes before EMS, and offer quotes, purchase orders, net-30 terms and fleet pricing.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><b>Refills</b> <span>The $110 contents set is a natural repeat purchase after a kit is used or its supplies age out.</span></div></div>
+<div class="tiles t1"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><b>The dealer</b> <span>Dana Safety Supply lists the kit at $215 with shipping and a 3–5 week lead time. Buying direct ships free on two or more kits.</span><a class="see" href="https://danasafetysupply.com/Magnetic+Medic/Magnetic+Medic+Pouch+Supplies+or+Kit" target="_blank" rel="noopener">See the page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b>How rivals sell</b> <span>They lead with outcomes, like officers arriving before EMS, and offer quotes, purchase orders and net-30 terms.</span></div></div>
 </div>
-</div>
-</div>
-<div class="dim"></div>
-</section>
-<section class="sheet mm" data-co="mm" data-t="Agency purchasing">
-<div class="in">
-<h2>How do agencies buy today?</h2>
-<h3>Today, as far as we can see</h3>
+<h3>How agencies buy today</h3>
 <ol class="flow today"><li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>Visit the website</li><li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Find the product</li><li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Find an email on the kit page</li><li><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg>Send an inquiry</li></ol>
 <h3>One possible path</h3>
-<ol class="flow pro"><li><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Agency landing page</li><li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Product configuration</li><li><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>Request for quotation</li><li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Lead logged in a CRM</li><li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Sales follow-up</li><li><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Order and replenishment</li></ol>
-<p class="why"><b>A head start.</b> The Mass Casualty Pack already offers a bundle with four kits at 10% off. Could that become an agency package? <a class="see" href="https://magneticmedic.com/products/mcp-mass-casualty-pack" target="_blank" rel="noopener">See the bundle<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></p>
-<h3>Against a benchmark</h3>
-<div class="tw"><table class="stack mx">
-<thead><tr><th>Capability</th><th>Magnetic Medic</th><th>Rescue Essentials</th></tr></thead>
-<tbody>
-<tr><td>Online shopping</td><td><i class="y"></i>Available</td><td><i class="y"></i>Available</td></tr>
-<tr><td>Government sales</td><td><i class="p"></i>Email inquiry</td><td><i class="y"></i>Contract sales page</td></tr>
-<tr><td>Quote tools</td><td><i class="n"></i>Not identified</td><td><i class="y"></i>Quote builder</td></tr>
-<tr><td>Shopping by industry</td><td><i class="p"></i>Limited visible paths</td><td><i class="y"></i>Established categories</td></tr>
-<tr><td>Custom orders</td><td><i class="n"></i>Not clearly described</td><td><i class="y"></i>Promoted institutional services</td></tr>
-</tbody></table></div>
-<p class="note">Possible additions: volume pricing, purchase orders and tax-exempt orders, spec sheets, dealer applications and department replenishment.</p>
+<ol class="flow pro"><li><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Agency page</li><li><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>Request a quote</li><li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Lead logged in a CRM</li><li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Sales follow-up</li><li><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Order and reorder</li></ol>
+<p class="note">Benchmark: Rescue Essentials offers a contract sales page and a quote builder.</p>
 </div>
 <div class="dim"></div>
 </section>
 <section class="sheet mm" data-co="mm" data-t="Creative direction">
 <div class="in">
 <h2>What if the site showed the magnet working?</h2>
-<div class="kits"><div><i style="background:#B8302B"></i><b>Red</b> <span>Reads as medical at a glance</span></div><div><i style="background:#17181B"></i><b>Black</b> <span>For buyers who want a low profile</span></div><div><i class="mc"></i><b>Multicam</b> <span>For buyers who want a low profile</span></div><div><i style="background:#4A563D"></i><b>Ranger Green</b> <span>For buyers who want a low profile</span></div></div>
-<div class="tiles t4"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><b>Signature image</b> <span>The red kit on a patrol partition.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><b>Photography</b> <span>Real placements (partition, console, locker, range bag, ranch truck) plus studio shots with the six contents laid out and labeled.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><b>Video</b> <span>A 15-second demo that works with the sound off: sticks to metal, one-hand grab, full trauma kit inside.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg><b>Voice and story</b> <span>A calm instructor with hard numbers; named founders with faces; Protect and Preserve Life as the closing line.</span></div></div>
+<div class="kits"><div><i style="background:#B8302B"></i><b>Red</b> <span>Reads as medical</span></div><div><i style="background:#17181B"></i><b>Black</b> <span>Low profile</span></div><div><i class="mc"></i><b>Multicam</b> <span>Low profile</span></div><div><i style="background:#4A563D"></i><b>Ranger Green</b> <span>Low profile</span></div></div>
+<div class="tiles t4"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg><b>Signature image</b> <span>The red kit on a patrol partition.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg><b>Photography</b> <span>Real placements, plus the six contents laid out and labeled.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><b>Video</b> <span>A 15-second, sound-off demo: it sticks to metal and comes off in one grab.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg><b>Voice</b> <span>Calm and factual, with the founders’ faces and the mission line.</span></div></div>
 <h3>Proposed navigation</h3>
 <div class="navt"><div><b>Shop</b> <span>Trauma kits</span> <span>Mass casualty packs</span> <span>Medical refills</span> <span>Accessories</span> <span>Compare products</span></div><div><b>Industries</b> <span>Law enforcement</span> <span>Fire and EMS</span> <span>Military</span> <span>Outdoor and civilian</span> <span>Organizations</span></div><div><b>Resources</b> <span>About us</span> <span>Product education</span> <span>FAQs and support</span> <span>Agency purchasing</span> <span>Contact</span></div></div>
-<p class="note">Two paths from every page, individual purchases and organizational purchasing, built on the existing Shopify store rather than a new platform.</p>
-</div>
-<div class="dim"></div>
-</section>
-<section class="sheet nx mm" data-co="mm" data-t="Next: Tier One Systems">
-<div class="in">
-<button type="button" class="go t1" data-go="t1"><small>Next company</small><span>Tier One Systems</span></button>
-<p>A medical technology company with a coming-soon page, and the website we’d build.</p>
+<p class="note">Built on the existing Shopify store, with paths for individuals and organizations.</p>
+<div class="nxt"><button type="button" class="go t1" data-go="t1"><small>Next company</small><span>Tier One Systems</span></button><p>A company with a coming-soon page, and the website we’d build.</p></div>
 </div>
 <div class="dim"></div>
 </section>
@@ -813,142 +806,62 @@ td:first-child{font-weight:600}
 <dl class="facts">
 <div><dt>Today</dt><dd>A coming-soon page with an email signup</dd></div>
 <div><dt>We’ll build</dt><dd>A custom company website with technology pages and routed inquiries</dd></div>
-<div><dt>Product area</dt><dd>Field blood and IV fluid warming, according to the team’s notes</dd></div>
+<div><dt>Product area</dt><dd>Field blood and IV fluid warming, from our research, to confirm</dd></div>
 <div><dt>First question</dt><dd>What can the site say about the product today?</dd></div>
 </dl>
 </div>
 <div class="dim"></div>
 </section>
-
-<section class="sheet t1" data-co="t1" data-t="Today and after launch">
+<section class="sheet t1" data-co="t1" data-t="The plan">
 <div class="in">
 <h2>From a coming-soon page to a company site buyers can use.</h2>
-<div class="vs"><div class="vs-h" aria-hidden="true"><span>Area</span><span>Today</span><span>The new site</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>Website</b> <span>A “Coming Soon!” page with a logo and an email signup</span> <span>Six clear sections, with a content system the team can update</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Search listing</b> <span>The page description reads “Landing Page for Tier One Systems”</span> <span>Page titles, descriptions and structured data that say who the company is and what it develops</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Company</b> <span>No overview, team, contact details or link to Instagram</span> <span>Mission, leadership, history, contact details and social links</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Product</b> <span>No product pages yet</span> <span>Technology pages now; specifications and demonstrations when you’re ready to publish them</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Buyers</b> <span>Only the email signup</span> <span>Separate paths for agencies, distributors, research partners and investors</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Documentation</b> <span>No documents, research or news yet</span> <span>A resource library for approved documents, research and news</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</b> <span>The signup collects emails without a privacy policy</span> <span>A privacy policy and clear consent on every form</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Systems</b> <span>CRM, analytics and automation can’t be seen from outside</span> <span>Every inquiry routed into one CRM, with analytics from launch</span></div></div>
-<p class="note">Similar company names already make the brand hard to find in search, so clear names and descriptions matter from day one. <a class="see" href="https://www.tieronesystems.com/" target="_blank" rel="noopener">See the current page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+<div class="vs"><div class="vs-h" aria-hidden="true"><span>Area</span><span>Today</span><span>The new site</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>Website</b> <span>A “Coming Soon!” page with an email signup</span> <span>Six clear sections the team can update</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Search listing</b> <span>Described as “Landing Page for Tier One Systems”</span> <span>Titles and descriptions that say what the company develops</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Company</b> <span>No overview, team, contact details or social links</span> <span>Mission, leadership, contact details and social links</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg>Product</b> <span>No product pages yet</span> <span>Technology pages now; specs and demos when you’re ready</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Inquiries</b> <span>Only the email signup</span> <span>Paths for agencies, partners and investors, all into one CRM</span></div><div class="vs-r"><b><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</b> <span>Emails collected without a privacy policy</span> <span>A privacy policy and clear consent on every form</span></div></div>
+<h3>What waits for your go-ahead</h3>
+<ul class="chips later"><li>Product specs and demonstrations</li><li>Quotes and purchase orders</li><li>Online checkout</li></ul>
+<p class="note">Similar company names make the brand hard to find, so clear names and descriptions matter from day one. <a class="see" href="https://www.tieronesystems.com/" target="_blank" rel="noopener">See the current page<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></p>
 </div>
 <div class="dim"></div>
 </section>
-
 <section class="sheet t1" data-co="t1" data-t="Market">
 <div class="in">
 <h2>Field blood programs are growing. Where does Tier One fit?</h2>
+<p class="sub">If our research is right and the product warms blood or fluids, this is the market it would enter.</p>
 <div class="figs"><div><strong>About <span data-count="400">400</span></strong><span>of roughly 15,000 U.S. EMS agencies now run prehospital blood programs.</span></div><div><strong><span data-count="24">24</span> to <span data-count="46">46</span></strong><span>states that let paramedics start a blood transfusion, up since the national coalition formed.</span></div><div><strong>$<span data-count="282.4" data-dec="1">282.4</span>M</strong><span>announced by NHTSA in 2026: $80 million in spring and $202.4 million in November.</span></div><div><strong>$20–25K</strong><span>to set up a program, plus $1,200 to $1,500 per transfusion.</span></div></div>
 <div class="cols w">
 <div>
 <h3>A known benchmark: QinFlow Warrior</h3>
 <ul class="bars pr"><li><span>Warrior Lite, Extra Power battery<small>3 L per charge, 2.39 lb</small></span><i style="--v:100%"></i><b>$5,599.99</b></li><li><span>Warrior Lite, Lite battery<small>1.3 L per charge, 1.76 lb</small></span><i style="--v:71.3%"></i><b>$3,989.99</b></li><li><span>Warrior, Enhanced battery<small>3.5 L per charge, 3.79 lb</small></span><i style="--v:68.7%"></i><b>$3,849.99</b></li></ul>
-<p class="note">List prices from Bound Tree Medical. Each use also needs a single-use warming unit, listed at $143.99.</p>
+<p class="note">Bound Tree list prices. Each use also needs a $143.99 single-use unit.</p>
 </div>
-<p class="why"><b>The positioning question.</b> Inline warmers heat blood as it flows into the patient. If Tier One’s product keeps bags warm before and during transport, it may work alongside them rather than against them. How would you describe the difference?</p>
+<p class="why"><b>The positioning question.</b> Inline warmers heat blood as it flows to the patient. If Tier One’s product keeps bags warm during transport, it may work alongside them. How would you describe the difference?</p>
 </div>
-</div>
-<div class="dim"></div>
-</section>
-
-<section class="sheet t1" data-co="t1" data-t="The site we’ll build">
-<div class="in">
-<h2>A company website first. Selling online when you’re ready.</h2>
-<p class="sub">A custom-built corporate site that explains the technology, gives each kind of buyer a way in and sends every inquiry to one place. Ordering can switch on later, once you confirm when and how the product can be sold.</p>
-<div class="build">
-<div><h3>What it is</h3><ul class="ticks">
-<li>A custom corporate website, designed mobile-first, fast and accessible</li>
-<li>A content system so the team can publish news, documents and updates</li>
-<li>Professional domain email and secure hosting from launch</li>
-</ul></div>
-<div><h3>What it does</h3><ul class="ticks">
-<li>Explains the company and its technology in plain language</li>
-<li>Gives defense, EMS and healthcare buyers, distributors and research partners their own path</li>
-<li>Sends every inquiry to one CRM, sorted by type</li>
-<li>Shows a clear status line wherever the product appears</li>
-</ul></div>
-<div><h3>What waits for your go-ahead</h3><ul class="ticks wait">
-<li>Product specifications and demonstrations, when you’re ready to publish them</li>
-<li>Quotes, purchase orders and agency purchasing</li>
-<li>Online checkout, through a payment provider that supports your product</li>
-</ul></div>
-</div>
-<p class="note">Secure portals and advanced interactive features come later, when the business case warrants them.</p>
 </div>
 <div class="dim"></div>
 </section>
-
-<section class="sheet t1" data-co="t1" data-t="Site map">
+<section class="sheet t1" data-co="t1" data-t="Site map and look">
 <div class="in">
-<h2>Six sections, each with a clear job.</h2>
+<h2>Six sections, with the look of a technology developer.</h2>
 <div class="map">
 <p class="root">Home</p>
-<ul class="br">
-<li><b>Company</b><span>Mission, leadership, history</span></li>
-<li><b>Technology</b><span>Engineering, research, innovation</span></li>
-<li><b>Products</b><span>Specifications, demonstrations</span><em>Opens when you’re ready to publish</em></li>
-<li><b>Applications</b><span>Defense, EMS, healthcare</span></li>
-<li><b>Resources</b><span>Research, documents, news</span></li>
-<li><b>Contact</b><span>Procurement, partnerships</span></li>
-</ul>
+<ul class="br"><li><b>Company</b><span>Mission, leadership, history</span></li><li><b>Technology</b><span>Engineering and research</span></li><li><b>Products</b><span>Specs and demonstrations</span><em>Opens when you’re ready</em></li><li><b>Applications</b><span>Defense, EMS, healthcare</span></li><li><b>Resources</b><span>Research, documents, news</span></li><li><b>Contact</b><span>Procurement and partnerships</span></li></ul>
 </div>
-<div class="cols">
-<div>
-<h3>Priority journeys</h3>
-<ul class="rows">
-<li><b>Institutional buyer</b> <span>Application page, then technology information, then a procurement inquiry.</span></li>
-<li><b>Distributor or research partner</b> <span>Company and evidence, then a partnership request.</span></li>
-<li><b>Interested visitor</b> <span>Mission, then product information once it’s ready to publish, then subscribe or contact.</span></li>
-</ul>
-</div>
-<div>
-<h3>Every form feeds one CRM</h3>
-<ul class="chips">
-<li>Government inquiries</li><li>Medical organizations</li><li>Distributors</li><li>Research partners</li><li>Commercial customers</li><li>Potential investors</li>
-</ul>
-<h3>Behind the site</h3>
-<ul class="chips">
-<li>Content system</li><li>CRM</li><li>Analytics</li><li>Automation</li>
-</ul>
-<ul class="chips later mt">
-<li>AI support</li><li>Secure portals</li>
-</ul>
-<p class="note">Dashed items come later, when the business case warrants them.</p>
-</div>
-</div>
-</div>
-<div class="dim"></div>
-</section>
-
-<section class="sheet t1" data-co="t1" data-t="Look and feel">
-<div class="in">
-<h2>Present a technology developer, not a tactical store.</h2>
 <div class="cols">
 <div>
 <h3>Proposed palette</h3>
-<div class="sw">
-<div><i style="background:#121416"></i><p>Carbon<small>#121416</small></p></div>
-<div><i style="background:#353C42"></i><p>Gunmetal<small>#353C42</small></p></div>
-<div><i style="background:#686E58"></i><p>Olive<small>#686E58</small></p></div>
-<div><i style="background:#E8E8E3"></i><p>Off-white<small>#E8E8E3</small></p></div>
-<div><i style="background:#A5262C"></i><p>Medical red<small>#A5262C</small></p></div>
-</div>
+<div class="sw"><div><i style="background:#121416"></i><p>Carbon<small>#121416</small></p></div><div><i style="background:#353C42"></i><p>Gunmetal<small>#353C42</small></p></div><div><i style="background:#686E58"></i><p>Olive<small>#686E58</small></p></div><div><i style="background:#E8E8E3"></i><p>Off-white<small>#E8E8E3</small></p></div><div><i style="background:#A5262C"></i><p>Medical red<small>#A5262C</small></p></div></div>
 <h3>Type</h3>
 <div class="spec"><span aria-hidden="true">Aa</span><p><b>Archivo</b><small>Expanded for headlines, standard width for body text.</small></p></div>
 </div>
 <div>
-<h3>Reference concepts</h3>
-<ul class="rows">
-<li><b>Anduril</b> <span>Cinematic technology presentation</span></li>
-<li><b>North American Rescue</b> <span>Product education and clear resources</span></li>
-<li><b>Palantir</b> <span>Restrained, editorial technology branding</span></li>
-<li><b>Safeguard Medical</b> <span>Mission- and audience-based navigation</span></li>
-</ul>
+<h3>Tone references</h3>
+<ul class="chips"><li>Anduril</li><li>North American Rescue</li><li>Palantir</li><li>Safeguard Medical</li></ul>
 <p class="note">References for tone, not designs to copy.</p>
-<ul class="rows mt">
-<li><b>Look</b> <span>Industrial typography, authentic product photography, engineering grids and subtle motion.</span></li>
-<li><b>Product name</b> <span>Is “warming sleeve” the final name? Similar wording is already used by another maker, so a name Tier One can own may help.</span></li>
-</ul>
+<p class="why"><b>Product name.</b> Is “warming sleeve” the final name? Another maker already uses the phrase, so a name Tier One can own may help.</p>
 </div>
 </div>
 </div>
 <div class="dim"></div>
 </section>
-
 <section class="sheet t1 pv" data-co="t1" data-t="A first look">
 <div class="in">
 <div class="stage">
@@ -979,76 +892,65 @@ td:first-child{font-weight:600}
 </div>
 <div class="dim"></div>
 </section>
-
 <section class="sheet t1" data-co="t1" data-t="Questions before launch">
 <div class="in">
 <h2>Questions to settle before the site can sell.</h2>
-<ol class="gate"><li class="open"><svg class="ic" aria-hidden="true"><use href="#i-unlock"/></svg><b>Pre-launch</b> <span>Company, technology, team and an updates signup. No ordering.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Your adviser’s answers</b> <span>What the site may say about the product, and when it can be sold.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Agency sales</b> <span>Quotes, purchase orders, spec sheets and warranty terms.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Online checkout</b> <span>With a payment provider that supports your product.</span></li></ol>
-<div class="tiles c3"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><b>Product status</b> <p class="q">Where is the product in the FDA process, and who advises you on it?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Status wording</b> <p class="q">What should the site say about availability until then?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><b>Taking orders</b> <p class="q">Should the site collect interest only for now, or can it take quotes and orders?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Payments</b> <span>Some payment providers restrict medical devices.</span><p class="q">Which one do you plan to use?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><b>Government buyers</b> <span>Some government contracts have sourcing rules.</span><p class="q">Do you plan to sell to Defense Department buyers?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>Patents</b> <p class="q">Are there patents or applications you’d like the site to mention?</p></div></div>
-<p class="note">We’d build the site around your answers. These are questions, not legal or regulatory advice.</p>
+<ol class="gate"><li class="open"><svg class="ic" aria-hidden="true"><use href="#i-unlock"/></svg><b>Pre-launch</b> <span>Company, technology, team and an updates signup. No ordering.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Your adviser’s answers</b> <span>What the site may say, and when the product can be sold.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Agency sales</b> <span>Quotes, purchase orders, spec sheets and warranty terms.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Online checkout</b> <span>With a payment provider that supports your product.</span></li></ol>
+<div class="tiles c3"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><b>Product status</b> <span>Where is the product in the FDA process?</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Status wording</b> <span>What should the site say until then?</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><b>Taking orders</b> <span>Interest only for now, or quotes and orders?</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Payments</b> <span>Which payment provider? Some restrict medical devices.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg><b>Government buyers</b> <span>Selling to Defense buyers? Some contracts have sourcing rules.</span></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>Patents</b> <span>Any patents or applications the site should mention?</span></div></div>
+<h3>Also before launch</h3>
+<ul class="chips"><li>Domain email with SPF, DKIM and DMARC</li><li>Admin access</li><li>A privacy policy for the signup</li><li>Claims review</li><li>Which documents stay private</li></ul>
+<p class="note">We’d build around your answers. These are questions, not legal or regulatory advice.</p>
+<div class="nxt"><button type="button" class="go end" data-go="end"><small>Next</small><span>What’s next</span></button><p>How each website can become an asset that brings in leads.</p></div>
 </div>
 <div class="dim"></div>
 </section>
-
-<section class="sheet t1" data-co="t1" data-t="Before launch">
-<div class="in">
-<h2>A few basics to confirm before launch.</h2>
-<div class="tiles t5"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><b>Email</b> <p class="q">Is company email on your own domain, with SPF, DKIM and DMARC set up?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>Access</b> <p class="q">Who should have admin access to the site?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Privacy</b> <span>The signup collects emails without a privacy policy.</span><p class="q">Is one in the works?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><b>Claims</b> <p class="q">Who reviews medical and technical claims before they go live?</p></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>Documents</b> <p class="q">Which documents should stay private, and which can be published?</p></div></div>
-<p class="note">The phased build plan and where each O.I.M. package fits are in What’s next.</p>
-</div>
-<div class="dim"></div>
-</section>
-
-<section class="sheet nx t1" data-co="t1" data-t="Next: What’s next">
-<div class="in">
-<button type="button" class="go end" data-go="end"><small>Next</small><span>What’s next</span></button>
-<p>What O.I.M. can fix, build and grow for all three companies.</p>
-</div>
-<div class="dim"></div>
-</section>
-
 <section class="sheet op end" id="end" data-co="end" data-t="What’s next">
 <div class="in">
-<div class="emb" aria-hidden="true"><div class="rw"><svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="re" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#re" textLength="2740" lengthAdjust="spacing">Not more marketing / A better foundation / Not more marketing / A better foundation / </textPath></text></svg></div><div class="oim"><b>O.I.M.</b></div><span class="orb L-dtm" style="--k:0;left:50%;top:9%"></span><span class="orb L-mm" style="--k:1;left:13%;top:76%"></span><span class="orb L-t1" style="--k:2;left:87%;top:76%"></span></div>
+<div class="emb" aria-hidden="true"><div class="rw"><svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="re" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#re" textLength="2740" lengthAdjust="spacing">A better foundation / Then more leads / A better foundation / Then more leads / </textPath></text></svg></div><div class="oim"><b>O.I.M.</b></div><span class="orb L-dtm" style="--k:0;left:50%;top:9%"></span><span class="orb L-mm" style="--k:1;left:13%;top:76%"></span><span class="orb L-t1" style="--k:2;left:87%;top:76%"></span></div>
 <h2 class="big" tabindex="-1">What’s <br>next</h2>
-<p class="pos">What O.I.M. can fix, build and grow for each company.</p>
-<dl class="facts"><div><dt>DTM</dt><dd>Confirm the contact paths, then modernize the site</dd></div><div><dt>Magnetic Medic</dt><dd>Confirm the policy pages, then build agency sales</dd></div><div><dt>Tier One</dt><dd>Build the company website around your answers</dd></div><div><dt>Start</dt><dd>A conversation, then a phased proposal</dd></div></dl>
+<p class="pos">Turn each website into an asset that brings in leads.</p>
+<dl class="facts"><div><dt>DTM</dt><dd>Confirm the contact paths, then make the site a lead source</dd></div><div><dt>Magnetic Medic</dt><dd>Finish the policy pages, then build agency sales and video</dd></div><div><dt>Tier One</dt><dd>Build the company website around your answers</dd></div><div><dt>Start</dt><dd>A conversation, then a phased proposal</dd></div></dl>
 </div>
 <div class="dim"></div>
 </section>
-<section class="sheet end" data-co="end" data-t="Ask first">
+<section class="sheet end" data-co="end" data-t="Cost or asset">
 <div class="in">
-<h2>What we’d ask first.</h2>
-<p class="sub">Each answer shapes the work. Most fixes are quick once we know what was intended.</p>
-<div class="fixes"><div class="fix"><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing logo"></span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Are the rep email links going to the right inboxes?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Should the heading read “Commitment”, and is “CFjOe” a keeper?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Who covers Virginia, and are the coverage tabs current?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Would a privacy policy, terms and a search description help?</span></li></ul></div><div class="fix"><span class="lgx L-mm" role="img" aria-label="Magnetic Medic logo"></span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Are new refund and terms pages in progress?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Which price should link previews show?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Should the Sale label show only on the bundle?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Which inbox should customers use?</span></li></ul></div><div class="fix"><span class="lgx L-t1" role="img" aria-label="Tier One Systems logo"></span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Where is the product in the FDA process?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>What can the site say about it today?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Should the site take orders, or collect interest only?</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="draw" pathLength="1" cx="12" cy="12" r="9.5"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8v.4M12 16.9v.2"/></svg><span>Who should receive inquiries from agencies and partners?</span></li></ul></div></div>
+<h2>A website is either a cost or an asset.</h2>
+<p class="sub">A site that only costs hosting is a liability. One that brings in qualified leads is an asset.</p>
+<div class="cols bi">
+<figure><svg class="bi-t" viewBox="0 0 440 380" role="img" aria-label="A triangle with Mission at the base, Team and Leadership on the sides, and five inner levels from the top: Product, Legal, Systems, Communications and Cash flow. Systems and Communications are highlighted."><path class="fr" fill-rule="evenodd" d="M220 6L434 374H6Z M220 70L64 334H376Z"/><polygon class="b pr" points="220,70 260.2,138 179.8,138"/><polygon class="b lg" points="179.8,138 260.2,138 289.1,187 150.9,187"/><polygon class="b sy on" points="150.9,187 289.1,187 318.1,236 121.9,236"/><polygon class="b cm on" points="121.9,236 318.1,236 347,285 93,285"/><polygon class="b cf" points="93,285 347,285 376,334 64,334"/><text class="t sm" x="220" y="118">Product</text><text class="t" x="220" y="163">Legal</text><text class="t on" x="220" y="212">Systems</text><text class="t on" x="220" y="261">Communications</text><text class="t" x="220" y="310">Cash flow</text><text class="s" x="220" y="355">Mission</text><text class="s" transform="translate(115 218) rotate(-59.8)">Team</text><text class="s" transform="translate(325 218) rotate(59.8)">Leadership</text></svg><figcaption>Based on Robert Kiyosaki’s B-I Triangle. Highlighted: where O.I.M. works. <a class="see" href="https://www.richdad.com/better-business-systems" target="_blank" rel="noopener">About the triangle<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></figcaption></figure>
+<div class="reads"><div class="read"><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing logo"></span><div><small>Strong today</small><ul class="chips"><li class="ok">Mission</li><li class="ok">Team</li></ul></div><div><small>Build next</small><ul class="chips on"><li>Communications</li><li>Systems</li></ul></div></div><div class="read"><span class="lgx L-mm" role="img" aria-label="Magnetic Medic logo"></span><div><small>Strong today</small><ul class="chips"><li class="ok">Product</li><li class="ok">Mission</li><li class="ok">Team</li></ul></div><div><small>Build next</small><ul class="chips on"><li>Legal pages</li><li>Communications</li><li>Systems</li></ul></div></div><div class="read"><span class="lgx L-t1" role="img" aria-label="Tier One Systems logo"></span><div><small>Starting point</small><ul class="chips"><li class="ok">Product in development</li></ul></div><div><small>Build next</small><ul class="chips on"><li>Legal questions</li><li>Systems</li><li>Communications</li></ul></div></div></div>
+</div>
+<p class="why"><b>The idea.</b> The product is the smallest piece of a business. The layers beneath it, especially communications and systems, decide whether it sells.</p>
+<p class="note">Our reading of each company’s public site.</p>
+</div>
+<div class="dim"></div>
+</section>
+<section class="sheet end" data-co="end" data-t="Getting found">
+<div class="in">
+<h2>How do buyers find each company today?</h2>
+<p class="sub">Leads come from five steps working together. Each company is missing different ones.</p>
+<ol class="flow pro eng"><li><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Content</li><li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>Reach</li><li><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg>Capture</li><li><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Follow-up</li><li><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Sale</li></ol>
+<div class="leads"><div class="lead dtm"><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing logo"></span><div><small>Today</small><ul class="chips"><li>Trade shows: OTOA, FPCA</li><li>Rep relationships</li><li>One contact form</li><li class="miss">No social links or video</li></ul></div><div><small>With O.I.M.</small><ul class="chips on"><li>Short rep and product videos</li><li>Pages for manufacturers and agencies</li><li>Territory finder</li><li>Every inquiry routed and tracked</li></ul></div></div><div class="lead mm"><span class="lgx L-mm" role="img" aria-label="Magnetic Medic logo"></span><div><small>Today</small><ul class="chips"><li>Instagram</li><li>One product video</li><li>Newsletter signup</li><li>Dana dealer listing</li><li class="miss">Agencies: email only</li></ul></div><div><small>With O.I.M.</small><ul class="chips on"><li>Demo videos of the magnet at work</li><li>Short-form social and search</li><li>Agency page with a quote form</li><li>Refill reminders and reorders</li></ul></div></div><div class="lead t1"><span class="lgx L-t1" role="img" aria-label="Tier One Systems logo"></span><div><small>Today</small><ul class="chips"><li class="miss">Email signup only</li><li class="miss">No social links</li></ul></div><div><small>With O.I.M.</small><ul class="chips on"><li>Company site with briefing requests</li><li>LinkedIn and conference presence</li><li>Approved technology content</li><li>Inquiries sorted in one CRM</li></ul></div></div></div>
+<p class="note">Lead volume depends on budget, market and follow-through. We’d set targets together and track them from launch.</p>
 </div>
 <div class="dim"></div>
 </section>
 <section class="sheet end" data-co="end" data-t="Services">
 <div class="in">
 <h2>Six ways O.I.M. can help.</h2>
-<div class="pkgs"><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-anchor"/></svg><b>Anchor</b> <small>Brand foundation</small> <span>Positioning, messaging, identity, guidelines and capability documents.</span> <em class="p">From $600</em></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-harbor"/></svg><b>Harbor</b> <small>Custom website</small> <span>A custom 5–10 page site with forms, mobile, SEO basics, speed, analytics and training. Ecommerce, photography and copywriting upgrades available.</span> <em class="p">From $1,000</em></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg><b>Waves</b> <small>Search and AI visibility</small> <span>SEO, GEO, analytics and lead generation, managed over time.</span> <em>Custom proposal</em></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><b>Tide</b> <small>Content and social</small> <span>Photography, video, demonstrations and social media.</span> <em>Custom proposal</em></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-boat"/></svg><b>Fleet</b> <small>Fractional department</small> <span>Ongoing marketing, technology, automation and analytics.</span> <em>Custom proposal</em></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg><b>Horizon</b> <small>Business growth</small> <span>CRM, institutional sales, AI and strategic expansion.</span> <em>Custom proposal</em></div></div>
-<p class="note">Starting prices shown for Anchor and Harbor. Ongoing packages are scoped after a discovery review.</p>
-</div>
-<div class="dim"></div>
-</section>
-<section class="sheet end" data-co="end" data-t="Where each fits">
-<div class="in">
-<h2>Where each package fits.</h2>
-<div class="mtxw"><table class="mtx">
-<thead><tr><th><span class="vh">Package</span></th><th><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing"></span></th><th><span class="lgx L-mm" role="img" aria-label="Magnetic Medic"></span></th><th><span class="lgx L-t1" role="img" aria-label="Tier One Systems"></span></th></tr></thead>
-<tbody><tr><td>Anchor<small>Brand foundation</small></td><td><span class="lv lv4">Immediate</span></td><td><span class="lv lv4">Very high</span></td><td><span class="lv lv4">Very high</span></td></tr><tr><td>Harbor<small>Custom website</small></td><td><span class="lv lv4">Immediate</span></td><td><span class="lv lv4">Very high</span></td><td><span class="lv lv4">Very high</span></td></tr><tr><td>Waves<small>Search and AI visibility</small></td><td><span class="lv lv3">High</span></td><td><span class="lv lv4">Very high</span></td><td><span class="lv lv3">High</span></td></tr><tr><td>Tide<small>Content and social</small></td><td><span class="lv lv2">Secondary</span></td><td><span class="lv lv3">High</span></td><td><span class="lv lv3">High</span></td></tr><tr><td>Fleet<small>Fractional department</small></td><td><span class="lv lv1">Long-term</span></td><td><span class="lv lv3">High</span></td><td><span class="lv lv2">Medium to high</span></td></tr><tr><td>Horizon<small>Business growth</small></td><td><span class="lv lv1">Discovery</span></td><td><span class="lv lv4">Very high</span></td><td><span class="lv lv3">High</span></td></tr></tbody></table></div>
-<p class="note">Priorities come from each report and would be confirmed in conversation. Tier One’s are read from its workstream priorities, and its report recommends phasing all six rather than selling every system at once.</p>
+<div class="pkgs"><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-anchor"/></svg><b>Anchor</b> <small>Brand foundation</small> <span>Positioning, messaging, identity, guidelines and capability documents.</span> <em class="p">From $600</em><ul class="fit"><li><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing"></span><b class="lv lv4">Immediate</b></li><li><span class="lgx L-mm" role="img" aria-label="Magnetic Medic"></span><b class="lv lv4">Very high</b></li><li><span class="lgx L-t1" role="img" aria-label="Tier One Systems"></span><b class="lv lv4">Very high</b></li></ul></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-harbor"/></svg><b>Harbor</b> <small>Custom website</small> <span>A custom 5–10 page site with forms, mobile, SEO basics, speed, analytics and training.</span> <em class="p">From $1,000</em><ul class="fit"><li><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing"></span><b class="lv lv4">Immediate</b></li><li><span class="lgx L-mm" role="img" aria-label="Magnetic Medic"></span><b class="lv lv4">Very high</b></li><li><span class="lgx L-t1" role="img" aria-label="Tier One Systems"></span><b class="lv lv4">Very high</b></li></ul></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg><b>Waves</b> <small>Search and AI visibility</small> <span>SEO, GEO, analytics and lead generation, managed over time.</span> <em>Custom proposal</em><ul class="fit"><li><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing"></span><b class="lv lv3">High</b></li><li><span class="lgx L-mm" role="img" aria-label="Magnetic Medic"></span><b class="lv lv4">Very high</b></li><li><span class="lgx L-t1" role="img" aria-label="Tier One Systems"></span><b class="lv lv3">High</b></li></ul></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><b>Tide</b> <small>Content and social</small> <span>Photography, video, demonstrations and social media.</span> <em>Custom proposal</em><ul class="fit"><li><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing"></span><b class="lv lv2">Secondary</b></li><li><span class="lgx L-mm" role="img" aria-label="Magnetic Medic"></span><b class="lv lv3">High</b></li><li><span class="lgx L-t1" role="img" aria-label="Tier One Systems"></span><b class="lv lv3">High</b></li></ul></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-boat"/></svg><b>Fleet</b> <small>Fractional department</small> <span>Ongoing marketing, technology, automation and analytics.</span> <em>Custom proposal</em><ul class="fit"><li><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing"></span><b class="lv lv1">Long-term</b></li><li><span class="lgx L-mm" role="img" aria-label="Magnetic Medic"></span><b class="lv lv3">High</b></li><li><span class="lgx L-t1" role="img" aria-label="Tier One Systems"></span><b class="lv lv2">Medium to high</b></li></ul></div><div class="pkg"><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg><b>Horizon</b> <small>Business growth</small> <span>CRM, institutional sales, AI and strategic expansion.</span> <em>Custom proposal</em><ul class="fit"><li><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing"></span><b class="lv lv1">Discovery</b></li><li><span class="lgx L-mm" role="img" aria-label="Magnetic Medic"></span><b class="lv lv4">Very high</b></li><li><span class="lgx L-t1" role="img" aria-label="Tier One Systems"></span><b class="lv lv3">High</b></li></ul></div></div>
+<p class="note">Starting prices shown for Anchor and Harbor; ongoing work is scoped after a discovery review. Fit ratings come from each report.</p>
 </div>
 <div class="dim"></div>
 </section>
 <section class="sheet end" data-co="end" data-t="Roadmaps">
 <div class="in">
 <h2>Three roadmaps, built in phases.</h2>
-<div class="roads"><div class="road" style="--ac:#86ACFF"><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing logo"></span><ol><li><small>Weeks 1–2</small><b>Foundation</b> <span>Confirm contacts and territories, correct content, set brand standards.</span></li><li><small>Weeks 3–8</small><b>Modernize</b> <span>New structure and navigation, the rep directory and a sound technical base.</span></li><li><small>Months 2–3</small><b>Visibility and support</b> <span>SEO and GEO, baseline analytics, corporate content, scoped AI support if approved.</span></li><li><small>Months 3–6 and on</small><b>Integrate and scale</b> <span>CRM review, approved automation, central records, dashboards and governance.</span></li></ol></div><div class="road" style="--ac:#FF6B5D"><span class="lgx L-mm" role="img" aria-label="Magnetic Medic logo"></span><ol><li><small>Days 1–30</small><b>Foundation and credibility</b> <span>Confirm and correct website details, review policies, standardize email, improve product information.</span></li><li><small>Days 30–60</small><b>Sales infrastructure</b> <span>Restructure the site, build agency purchasing paths, sales materials and CRM workflows.</span></li><li><small>Days 60–90</small><b>Marketing and visibility</b> <span>Expand SEO and GEO, start a content plan, build industry pages, test approved ad channels.</span></li><li><small>Day 90 on</small><b>Long-term scalability</b> <span>AI, advanced automation, dashboards, distributor development and institutional growth.</span></li></ol></div><div class="road" style="--ac:#C9D3DD"><span class="lgx L-t1" role="img" aria-label="Tier One Systems logo"></span><ol><li><small>Phase 1</small><b>Establish the foundation</b> <span>Identity, messaging, website, professional email, security, basic SEO and analytics.</span></li><li><small>Phase 2</small><b>Commercial infrastructure</b> <span>CRM, institutional sales paths, product documentation, demonstrations, partnership inquiries.</span></li><li><small>Phase 3</small><b>Market authority</b> <span>Content marketing, advanced SEO and GEO, industry outreach, social media and campaigns.</span></li><li><small>Phase 4</small><b>Scale and optimize</b> <span>AI, advanced automation, executive dashboards, secure portals, business development.</span></li></ol></div></div>
+<div class="roads"><div class="road" style="--ac:#86ACFF"><span class="lgx L-dtm" role="img" aria-label="DTM Sales &amp; Marketing logo"></span><ol><li><small>Weeks 1–2</small><b>Foundation</b> <span>Confirm contacts, territories and content.</span></li><li><small>Weeks 3–8</small><b>Modernize</b> <span>New structure, rep directory and a sound technical base.</span></li><li><small>Months 2–3</small><b>Visibility</b> <span>SEO, GEO, analytics and corporate content.</span></li><li><small>Months 3–6 and on</small><b>Integrate and scale</b> <span>CRM, approved automation and dashboards.</span></li></ol></div><div class="road" style="--ac:#FF6B5D"><span class="lgx L-mm" role="img" aria-label="Magnetic Medic logo"></span><ol><li><small>Days 1–30</small><b>Foundation</b> <span>Site details, policies, email and product information.</span></li><li><small>Days 30–60</small><b>Sales infrastructure</b> <span>Agency purchasing path, sales materials and CRM.</span></li><li><small>Days 60–90</small><b>Marketing</b> <span>SEO, GEO, a content plan, industry pages and test ads.</span></li><li><small>Day 90 on</small><b>Scale</b> <span>Automation, dashboards and distributor growth.</span></li></ol></div><div class="road" style="--ac:#C9D3DD"><span class="lgx L-t1" role="img" aria-label="Tier One Systems logo"></span><ol><li><small>Phase 1</small><b>Foundation</b> <span>Identity, messaging, website, email and security.</span></li><li><small>Phase 2</small><b>Commercial</b> <span>CRM, sales paths, documentation and demonstrations.</span></li><li><small>Phase 3</small><b>Authority</b> <span>Content, SEO and GEO, outreach and social media.</span></li><li><small>Phase 4</small><b>Scale</b> <span>AI, automation, dashboards and secure portals.</span></li></ol></div></div>
 <h3>Search terms to research for Magnetic Medic</h3>
 <ul class="chips"><li>magnetic trauma kit</li><li>police vehicle trauma kit</li><li>patrol car medical kit</li><li>mass casualty medical pack</li><li>fleet emergency medical kits</li><li>off-road trauma kit</li><li>bulk trauma kits</li></ul>
-<p class="note">Scope and fees follow a discovery review. Search terms are proposals for research, not verified search volumes.</p>
+<p class="note">Scope and fees follow a discovery review. Search terms are proposals for research, not measured search volumes.</p>
 </div>
 <div class="dim"></div>
 </section>
@@ -1079,9 +981,9 @@ td:first-child{font-weight:600}
 <div class="mm"><span class="lgx L-mm tlogo" role="img" aria-label="Magnetic Medic logo"></span><h3>Magnetic Medic</h3><p>Develop a storefront into a scalable commercial and institutional sales system.</p><p><b>First question</b> Are the refund policy and terms final versions?</p></div>
 <div class="t1"><span class="lgx L-t1 tlogo" role="img" aria-label="Tier One Systems logo"></span><h3>Tier One Systems</h3><p>Establish a corporate and technological digital foundation.</p><p><b>First question</b> What can the site say about the product today?</p></div>
 </div>
-<p class="tag">Not more marketing. A better foundation.</p>
-<p class="made">Prepared by Ocean In Motion, December 13, 2026. <a href="https://ocean-in-motion.com">ocean-in-motion.com</a></p>
-<p class="note">Based on publicly visible content reviewed December 12–13, 2026. Scores and priorities are qualitative judgments. No internal systems, analytics or accounts were accessed. Legal and regulatory topics are questions for your own advisers, not advice.</p>
+<p class="tag">A better foundation, then marketing that brings in leads.</p>
+<p class="made">Prepared by Ocean In Motion, December 14, 2026. <a href="https://ocean-in-motion.com">ocean-in-motion.com</a></p>
+<p class="note">Based on publicly visible content reviewed December 12–14, 2026. Scores and priorities are qualitative judgments. No internal systems, analytics or accounts were accessed. Legal and regulatory topics are questions for your own advisers, not advice. The cost-or-asset page builds on <a href="https://www.richdad.com/better-business-systems">Robert Kiyosaki’s B-I Triangle</a>.</p>
 <div class="src">
 <div><h3>DTM Sales &amp; Marketing</h3><ul>
 <li><a href="https://www.dtmrepgroup.com/">Homepage</a></li>
@@ -1090,10 +992,14 @@ td:first-child{font-weight:600}
 <li><a href="https://www.dtmrepgroup.com/who-we-serve/">Who We Serve</a></li>
 <li><a href="https://www.dtmrepgroup.com/who-we-are/">About</a></li>
 <li><a href="https://www.dtmrepgroup.com/contact/">Contact</a></li>
+<li><a href="https://otoa.org/conferences/tactical-operations-and-public-safety-conference/vendors/892">OTOA vendor profile</a></li>
+<li><a href="https://fpca.com/2026-mid-winter-registered-exhibitors/">Florida Police Chiefs Association exhibitors</a></li>
 <li><a href="https://www.policemag.com/news/streamlight-names-144th-marketing-group-law-enforcement-sales-rep-agency-of-the-year">Police Magazine on the 144th Marketing Group award</a></li>
 </ul></div>
 <div><h3>Magnetic Medic</h3><ul>
 <li><a href="https://magneticmedic.com/">Homepage</a></li>
+<li><a href="https://magneticmedic.com/pages/about-us">About Us</a></li>
+<li><a href="https://www.instagram.com/magneticmedic">Instagram</a></li>
 <li><a href="https://magneticmedic.com/products/magnetic-medic">Kit page</a></li>
 <li><a href="https://magneticmedic.com/products/mcp-mass-casualty-pack">Mass Casualty Pack</a></li>
 <li><a href="https://magneticmedic.com/products/medical-kit">Medical Contents</a></li>
@@ -1105,7 +1011,8 @@ td:first-child{font-weight:600}
 <li><a href="https://www.tactical-medicine.com/pages/law-enforcement-vehicle-medical-solutions">Competing dealer’s vehicle kits</a></li>
 <li><a href="https://rescue-essentials.com/pages/contract-sales">Rescue Essentials contract sales</a></li>
 <li><a href="https://www.ftc.gov/news-events/news/press-releases/2021/07/ftc-issues-rule-deter-rampant-made-usa-fraud">FTC Made in USA rule</a></li>
-<li><a href="https://www.nh.gov/safety/divisions/fstems/ems/bulletins/documents/bulletin27.pdf">New Hampshire EMS counterfeit tourniquet bulletin</a></li>
+<li><a href="https://www.nh.gov/safety/divisions/fstems/ems/bulletins/documents/bulletin27.pdf">New Hampshire EMS counterfeit tourniquet bulletin, 2015</a></li>
+<li><a href="https://www.nh.gov/safety/divisions/fstems/ems/bulletins/documents/EMSBulletin81CounterfeitCATTourniquets.pdf">New Hampshire EMS counterfeit tourniquet bulletin, 2023</a></li>
 </ul></div>
 <div><h3>Tier One Systems</h3><ul>
 <li><a href="https://www.tieronesystems.com/">Website</a></li>
@@ -1137,7 +1044,7 @@ sheets.forEach(s=>{s._in=$('.in',s);s._dim=$('.dim',s);s._ring=$('.ring',s);s._b
 $$('table.stack').forEach(t=>{const h=$$('thead th',t).map(th=>th.textContent.trim());$$('tbody tr',t).forEach(tr=>[...tr.children].forEach((td,i)=>{if(h[i]&&!td.hasAttribute('data-l'))td.setAttribute('data-l',h[i])}))});
 sheets.forEach(s=>{if(!s.classList.contains('pv'))return;const src=$('.web .mk',s),dst=$('.phone .scr',s);if(src&&dst&&!$('.mk',dst))dst.appendChild(src.cloneNode(true));s._devs=$$('.scr',s).map(scr=>({scr,mk:$('.mk',scr),s:1,d:0,on:false,p:-1})).filter(d=>d.mk)});
 
-const RV='.sub,.note,.why,.pos,.facts>div,.rows li,.ticks li,.figs>div,.chips li,.br li,.root,.steps li,.trio>div,.src>div,.sw>div,.spec,.build>div,.devs,.bars li,.toc li,.lede,.by,.tag,.made,.in>h3,.cols>div>h3,.nx p,.rh,.route,.tile,.g,.anno,.hub,.door,.big-stat,.paper,.stamp,.prices>div,.eq,.flow li,.kits>div,.navt>div,.vs-r,.gate li,.fix,.pkg,.mtx tr,.road,.emb,.tw';
+const RV='.sub,.note,.why,.pos,.facts>div,.rows li,.ticks li,.figs>div,.chips li,.br li,.root,.steps li,.trio>div,.src>div,.sw>div,.spec,.build>div,.devs,.bars li,.toc li,.lede,.by,.tag,.made,.in>h3,.cols>div>h3,.nx p,.rh,.route,.tile,.g,.anno,.hub,.door,.big-stat,.paper,.stamp,.prices>div,.eq,.flow li,.kits>div,.navt>div,.vs-r,.gate li,.fix,.pkg,.mtx tr,.road,.emb,.tw,.nxt,.read,.lead,.bi figure';
 const AN=!reduce&&'IntersectionObserver' in window;
 function countUp(el,delay){if(el._c)return;el._c=1;const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}),t0=performance.now()+delay+200,dur=1400;el.textContent=fmt(0);const st=n=>{const t=Math.min(1,Math.max(0,(n-t0)/dur));el.textContent=fmt(to*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(st);else el.textContent=fmt(to)};requestAnimationFrame(st)}
 if(AN){
@@ -1149,7 +1056,8 @@ if(AN){
       else if(c.nodeType===1&&c.tagName!=='BR')walk(c)});
     walk(h);h.classList.add('rv','hw');
   });
-  $$(RV).forEach(el=>{if(!el.closest('.mk'))el.classList.add('rv')});
+  $$(RV).forEach(el=>{if(!el.closest('.mk')&&!el.parentElement.closest('.rv'))el.classList.add('rv')});
+  $$('.chips li').forEach(el=>{if(el.parentElement.closest('.read,.lead')){el.classList.remove('rv')}});
   const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).sort((a,b)=>(a.boundingClientRect.top-b.boundingClientRect.top)||(a.boundingClientRect.left-b.boundingClientRect.left)).forEach(e=>{const el=e.target,d=Math.min(k++,9)*70;el.style.setProperty('--d',d+'ms');el.classList.add('rv-in');io.unobserve(el);$$('[data-count]',el).forEach(c=>countUp(c,d))})},{rootMargin:'0px 0px -6% 0px',threshold:.08});
   $$('.rv').forEach(el=>io.observe(el));
 }
@@ -1278,7 +1186,7 @@ document.addEventListener('click',e=>{
 });
 
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const idx=$$('main h1,main h2,main h3,main p,main li,main td,main dd,main .tile,main .vs-r,main .door,main .pkg,main .g,main .prices>div,main .kits>div,main .navt>div,main .hub-c,main .hub-o span,main .eq,main .big-stat,main .serp').filter(el=>!el.closest('.ring,.mk')&&!el.querySelector('p,li,td,dd,h2,h3')&&el.textContent.trim().length>1).map(el=>{const s=el.closest('.sheet');const t=el.textContent.replace(/\s+/g,' ').trim();return{el,s,k:s.dataset.co||'',w:s.dataset.t||'',t,l:t.toLowerCase()}});
+const idx=$$('main h1,main h2,main h3,main p,main li,main td,main dd,main .tile,main .vs-r,main .door,main .pkg,main .g,main .prices>div,main .kits>div,main .navt>div,main .eq,main .big-stat,main .serp,main .read,main .lead').filter(el=>!el.closest('.ring,.mk')&&(el.matches('.pkg')||!el.querySelector('p,li,td,dd,h2,h3'))&&el.textContent.trim().length>1).map(el=>{const s=el.closest('.sheet');const t=(el.matches('.pkg')?[...el.children].filter(c=>!c.matches('.fit')).map(c=>c.textContent).join(' '):el.textContent).replace(/\s+/g,' ').trim();return{el,s,k:s.dataset.co||'',w:s.dataset.t||'',t,l:t.toLowerCase()}});
 let hits=[],ai=-1,qt=0;
 function closeRes(){res.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 function search(){
