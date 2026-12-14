@@ -9,9 +9,9 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap"></noscript>
 <style>
 :root{color-scheme:dark;--abyss:#060A10;--ink:#E8F0F2;--mist:#9AADB5;--line:rgba(232,240,242,.14);--teal:#3DBCCA;--ac:var(--teal);--deep:var(--abyss);--pc:var(--teal);--hh:64px;--f1:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--f2:Manrope,ui-sans-serif,system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -1330,6 +1330,8 @@ td:first-child{font-weight:600}
 
 <script>
 {
+let NATIVE=false,chk=0;
+try{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement,main=$('#main'),sheets=$$('.sheet'),hd=$('.hd'),logo=$('.logo'),mark=$('#mark'),ph=$('.ph'),prog=$('.prog'),pill=$('.pill'),tabs=$$('.tabs button'),burst=$('#burst'),wave=$('#wave'),q=$('#q'),res=$('#res');
 const reduce=false;const COARSE=matchMedia('(hover:none) and (pointer:coarse)').matches;
@@ -1360,6 +1362,7 @@ if(AN){
   $$(RV).forEach(el=>{if(!el.closest('.mk')&&!el.parentElement.closest('.rv'))el.classList.add('rv')});
   const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).sort((a,b)=>(a.boundingClientRect.top-b.boundingClientRect.top)||(a.boundingClientRect.left-b.boundingClientRect.left)).forEach(e=>{const el=e.target,d=COARSE?Math.min(k++,4)*45:Math.min(k++,9)*70;el.style.setProperty('--d',d+'ms');el.classList.add('rv-in');io.unobserve(el);$$('[data-count]',el).forEach(c=>countUp(c,d))})},{rootMargin:COARSE?'0px 0px 12% 0px':'0px 0px -6% 0px',threshold:COARSE?0:.08});
   $$('.rv').forEach(el=>io.observe(el));
+  setTimeout(()=>{if(!document.querySelector('.rv-in'))root.classList.remove('anim')},3000);
 }
 
 for(const G of $$('.gauges.gw')){const out=G.nextElementSibling;G.addEventListener('click',e=>{const b=e.target.closest('.g');if(!b||!out||!out.classList.contains('g-why'))return;for(const x of $$('.g',G))x.classList.toggle('on',x===b);const t=document.createElement('b');t.textContent=b.dataset.n+': '+b.dataset.v+' out of 10. ';out.replaceChildren(t,document.createTextNode(b.dataset.why))})}
@@ -1443,7 +1446,7 @@ function step(now){
   if(tw){const t=Math.min(1,(now-tw.t0)/tw.d);cy=tw.from+(tw.to-tw.from)*ease(t);if(t>=1){tw=null;ty=cy}}
   else{cy+=(ty-cy)*.09;if(Math.abs(ty-cy)<.5)cy=ty}
   scrollTo(0,cy);
-  update();
+  try{update()}catch(err){NATIVE=true;tw=null;cy=ty=scrollY;return}
   if(tw||cy!==ty)run();
 }
 function glide(to,d){
@@ -1453,7 +1456,8 @@ function glide(to,d){
   cy=scrollY;ty=to;run();
 }
 addEventListener('wheel',e=>{
-  if(reduce||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  if(NATIVE||reduce||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||maxY()<=1)return;
+  const y0=scrollY;
   if(e.target.closest&&e.target.closest('.res'))return;
   e.preventDefault();
   if(tw){tw=null;cy=ty=scrollY}
@@ -1461,9 +1465,10 @@ addEventListener('wheel',e=>{
   const d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?vh:1);
   ty=clamp(ty+d,0,maxY());
   run();
+  if(!chk)chk=setTimeout(()=>{chk=0;if(!NATIVE&&Math.abs(ty-y0)>8&&Math.abs(scrollY-y0)<1){NATIVE=true;tw=null;cy=ty=scrollY}},400);
 },{passive:false});
 let uq=0;
-addEventListener('scroll',()=>{if(!raf){cy=ty=scrollY}if(!uq)uq=requestAnimationFrame(()=>{uq=0;update()})},{passive:true});
+addEventListener('scroll',()=>{if(!raf){cy=ty=scrollY}if(!uq)uq=requestAnimationFrame(()=>{uq=0;try{update()}catch(err){}})},{passive:true});
 
 function focusHead(k){const s=sheets[at(k)];const h=s&&(s.querySelector('.big')||s.querySelector('h2'));if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
 function goTab(k){const i=at(k);if(i<0)return;glide(tops[i]);setTimeout(()=>focusHead(k),reduce?0:900)}
@@ -1557,6 +1562,7 @@ const remeasure=()=>{clearTimeout(mt);mt=setTimeout(measure,120)};
 addEventListener('resize',()=>{if(innerWidth===vw&&Math.abs(innerHeight-vh)<150)return;remeasure()});
 const sizeWatch=new ResizeObserver(remeasure);
 sizeWatch.observe(main);
+}catch(err){NATIVE=true;document.documentElement.classList.remove('anim');if(window.console)console.warn('Falling back to normal scrolling',err)}
 }
 </script>
 </body>
