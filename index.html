@@ -1389,7 +1389,7 @@ function expand(k,el){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-go]');
-  if(b){e.preventDefault();if(b.closest('.tabs'))goTab(b.dataset.go);else expand(b.dataset.go,b);return}
+  if(b){e.preventDefault();expand(b.dataset.go,b);return}
   const a=e.target.closest('a[href^="#"]');
   if(a){const id=a.getAttribute('href').slice(1),i=at(id);if(i>-1){e.preventDefault();glide(tops[i]);setTimeout(()=>focusHead(id),reduce?0:900)}}
 });
