@@ -718,11 +718,11 @@ span.srcl{text-decoration:none}
 /* Tier One look page */
 .look .in>h3{margin-top:clamp(24px,4vh,36px)}
 .sw5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.sw{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(232,240,242,.03)}
-.sw i{display:block;height:64px;margin-bottom:10px;border-radius:10px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(232,232,227,.18)}
-.sw b{font-size:16px}
-.sw code{color:var(--mist);font:600 12.5px 'Atkinson Hyperlegible Mono',ui-monospace,monospace}
-.sw span{margin-top:6px;color:var(--mist);font-size:14px;line-height:1.45}
+.swc{display:flex;flex-direction:column;gap:4px;padding:14px 14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(232,240,242,.03)}
+.swc i{display:block;height:64px;margin-bottom:10px;border-radius:10px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(232,232,227,.18)}
+.swc b{font-size:16px}
+.swc code{color:var(--mist);font:600 12.5px 'Atkinson Hyperlegible Mono',ui-monospace,monospace}
+.swc span{margin-top:6px;color:var(--mist);font-size:14px;line-height:1.45}
 .ty3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
 .ty3>div{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(232,240,242,.03)}
 .ty-s{display:block;margin-bottom:6px;color:var(--ink);line-height:1.15}
@@ -1102,7 +1102,7 @@ td:first-child{font-weight:600}
 .bar span{position:absolute;left:50%;transform:translateX(-50%);padding:2px 16px;border-radius:6px;background:rgba(232,232,227,.07);color:#A4A79D;font-size:12px;line-height:1.5;white-space:nowrap}
 .scr{position:relative;overflow:hidden}
 .web .scr{height:calc(100% - 34px)}
-.web .scr::after{content:"";position:absolute;right:3px;top:calc(4px + var(--p,0) * (100% - 8px - 16%));width:4px;height:16%;border-radius:2px;background:rgba(232,232,227,.28)}
+.web .scr .sbar{position:absolute;right:3px;top:4px;width:4px;height:16%;border-radius:2px;background:rgba(232,232,227,.28);pointer-events:none}
 .phone{right:0;bottom:0;width:var(--pw);height:var(--ph);padding:7px;border:1px solid rgba(232,232,227,.2);border-radius:calc(var(--pw) * .17);background:#0B0C0D;box-shadow:0 30px 80px rgba(0,0,0,.65)}
 .phone .scr{height:100%;border-radius:calc(var(--pw) * .13);background:#121416}
 .mk{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -1206,7 +1206,7 @@ td:first-child{font-weight:600}
 <h2>A look built for the field.</h2>
 <p class="sub">A proposed palette for Tier One, with type chosen from research on reading at a glance. Every choice has a reason.</p>
 <h3>Colors</h3>
-<div class="sw5"><div class="sw" style="--sw:#121416"><i></i><b>Carbon</b><code>#121416</code><span>The base. Matches Tier One’s dark, cinematic Instagram, so social and site feel like one brand.</span></div><div class="sw" style="--sw:#353C42"><i></i><b>Gunmetal</b><code>#353C42</code><span>Panels and cards. Separates sections without adding noise.</span></div><div class="sw" style="--sw:#686E58"><i></i><b>Olive</b><code>#686E58</code><span>Drawing lines and accents, a nod to field gear. 3.5:1 on carbon, enough for lines and shapes.</span></div><div class="sw" style="--sw:#E8E8E3"><i></i><b>Off-white</b><code>#E8E8E3</code><span>Text and instruction cards. 15:1 on carbon, far above the 4.5:1 minimum for reading.</span></div><div class="sw" style="--sw:#A5262C"><i></i><b>Medical red</b><code>#A5262C</code><span>The blood drop and the fluid line. Kept rare so it stands out, and used for shapes, not small text on carbon.</span></div></div>
+<div class="sw5"><div class="swc" style="--sw:#121416"><i></i><b>Carbon</b><code>#121416</code><span>The base. Matches Tier One’s dark, cinematic Instagram, so social and site feel like one brand.</span></div><div class="swc" style="--sw:#353C42"><i></i><b>Gunmetal</b><code>#353C42</code><span>Panels and cards. Separates sections without adding noise.</span></div><div class="swc" style="--sw:#686E58"><i></i><b>Olive</b><code>#686E58</code><span>Drawing lines and accents, a nod to field gear. 3.5:1 on carbon, enough for lines and shapes.</span></div><div class="swc" style="--sw:#E8E8E3"><i></i><b>Off-white</b><code>#E8E8E3</code><span>Text and instruction cards. 15:1 on carbon, far above the 4.5:1 minimum for reading.</span></div><div class="swc" style="--sw:#A5262C"><i></i><b>Medical red</b><code>#A5262C</code><span>The blood drop and the fluid line. Kept rare so it stands out, and used for shapes, not small text on carbon.</span></div></div>
 <p class="note">Contrast ratios use the WCAG formula. <a class="srcl" href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">Source: W3C contrast guidance</a></p>
 <h3>Type</h3>
 <div class="ty3"><div><span class="ty-s ty-a">Born from experience.</span><b>Headlines: Archivo Expanded</b><span>Wide and heavy like the TIER ONE wordmark, and used big, where it reads fast.</span></div><div><span class="ty-s ty-b">Follow the 1-2-3 guide. Fast and easy under stress.</span><b>Body, steps and buttons: Atkinson Hyperlegible Next</b><span>Built by the Braille Institute so look-alike characters, like I, l and 1, can’t be mistaken.</span></div><div><span class="ty-s ty-c">1 SLEEVE  2 FLUID BAG  3 ACTIVATION</span><b>Specs and labels: Atkinson Hyperlegible Mono</b><span>The same clear letters, with even widths so numbers line up.</span></div></div>
@@ -1321,7 +1321,7 @@ let vh=innerHeight,vw=innerWidth,tops=[],hs=[],S=null,E=null,active=null,PG=-1;
 const pgB=$('.pgn b'),pgT=$('.pgn span');if(pgT)pgT.textContent=sheets.length;
 sheets.forEach(s=>{s._in=$('.in',s);s._dim=$('.dim',s);s._ring=$('.ring',s);s._big=$('.big',s);s._p=-1});
 $$('table.stack').forEach(t=>{const h=$$('thead th',t).map(th=>th.textContent.trim());$$('tbody tr',t).forEach(tr=>[...tr.children].forEach((td,i)=>{if(h[i]&&!td.hasAttribute('data-l'))td.setAttribute('data-l',h[i])}))});
-sheets.forEach(s=>{if(!s.classList.contains('pv'))return;const src=$('.web .mk',s),dst=$('.phone .scr',s);if(src&&dst&&!$('.mk',dst))dst.appendChild(src.cloneNode(true));s._devs=$$('.scr',s).map(scr=>({scr,mk:$('.mk',scr),s:1,d:0,on:false,p:-1})).filter(d=>d.mk)});
+sheets.forEach(s=>{if(!s.classList.contains('pv'))return;const src=$('.web .mk',s),dst=$('.phone .scr',s);if(src&&dst&&!$('.mk',dst))dst.appendChild(src.cloneNode(true));s._devs=$$('.scr',s).map(scr=>({scr,mk:$('.mk',scr),bar:scr.closest('.web')?scr.appendChild(document.createElement('i')):null,tr:0,s:1,d:0,on:false,p:-1})).filter(d=>d.mk);s._devs.forEach(d=>{if(d.bar)d.bar.className='sbar'})});
 
 const RV='.sub,.note,.why,.pos,.facts>div,.rows li,.ticks li,.figs>div,.chips li,.br li,.root,.steps li,.trio>div,.src>div,.sw>div,.spec,.build>div,.devs,.bars li,.toc li,.lede,.by,.tag,.made,.in>h3,.cols>div>h3,.nx p,.rh,.route,.tile,.g,.anno,.hub,.door,.big-stat,.paper,.stamp,.prices>div,.eq,.flow li,.kits>div,.navt>div,.vs-r,.gate li,.fix,.pkg,.mtx tr,.road,.emb,.tw,.nxt,.read,.lead,.bi figure,.impq,.imp>div,.stg,.social,.qs .q,.paths>div,.cmpw,.svc>div,.shub,.cred>div,.auto>div,.sw5>div,.ty3>div,.why4 li';
 const AN=!reduce&&'IntersectionObserver' in window;
@@ -1357,7 +1357,7 @@ function measure(){
   let y=0;
   tops=[];hs=[];
   for(const s of sheets){y+=parseFloat(getComputedStyle(s).marginTop)||0;const h=s.offsetHeight;s.style.top=Math.min(0,vh-h)+'px';tops.push(y);hs.push(h);y+=h}
-  for(const s of sheets)if(s._devs)for(const d of s._devs){const w=d.scr.clientWidth;d.on=w>0;if(!d.on)continue;d.s=w/d.mk.offsetWidth;d.d=Math.max(0,d.mk.offsetHeight*d.s-d.scr.clientHeight);d.p=-1}
+  for(const s of sheets)if(s._devs)for(const d of s._devs){const w=d.scr.clientWidth;d.on=w>0;if(!d.on)continue;d.s=w/d.mk.offsetWidth;d.d=Math.max(0,d.mk.offsetHeight*d.s-d.scr.clientHeight);d.tr=Math.max(0,d.scr.clientHeight*.84-8);d.p=-1}
   for(const s of sheets)if(s._hub)hubMeasure(s._hub);
   if(fly){
     const fs=parseFloat(getComputedStyle(ph).fontSize);
@@ -1404,7 +1404,7 @@ function update(){
     const hide=nt<=0;
     if(s._hid!==hide){s._hid=hide;s.style.visibility=hide?'hidden':''}
     if(s._ring&&!reduce&&!hide&&tops[i]-y<vh)s._ring.style.transform='rotate('+((y-tops[i])*.045).toFixed(2)+'deg)';
-    if(s._devs){const pr=clamp((y-tops[i])/Math.max(1,hs[i]-vh),0,1);for(const d of s._devs)if(d.on&&d.p!==pr){d.p=pr;d.mk.style.transform='translate3d(0,'+(-pr*d.d).toFixed(1)+'px,0) scale('+d.s.toFixed(5)+')';d.scr.style.setProperty('--p',pr.toFixed(4))}}
+    if(s._devs){const pr=clamp((y-tops[i])/Math.max(1,hs[i]-vh),0,1);for(const d of s._devs)if(d.on&&d.p!==pr){d.p=pr;d.mk.style.transform='translate3d(0,'+(-pr*d.d).toFixed(1)+'px,0) scale('+d.s.toFixed(5)+')';if(d.bar)d.bar.style.transform='translate3d(0,'+(pr*d.tr).toFixed(1)+'px,0)'}}
     if(s._hub)hubDraw(s._hub,reduce?1:clamp((y-tops[i])/Math.max(1,hs[i]-vh),0,1));
     if(tops[i]<=y+vh*.45)cur=s.dataset.co||'';
     if(tops[i]<=y+vh*.5)pidx=i;
