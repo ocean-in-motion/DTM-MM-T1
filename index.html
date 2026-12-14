@@ -664,6 +664,22 @@ ins{color:var(--ok);text-decoration:none;font-size:.85em}
 .bc-n{width:max-content}
 @media (max-width:760px){.hubstage{padding-bottom:92px}.bc{min-height:330px}}
 
+/* DTM credibility grid */
+.cred{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(22px,4vh,40px)}
+.cred>div{display:flex;flex-direction:column;padding:22px 22px 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 7%,transparent),color-mix(in srgb,var(--ac) 1.5%,transparent))}
+.cr-h{display:flex;align-items:center;gap:12px}
+.cr-h .ic{flex:none;width:22px;height:22px;padding:9px;box-sizing:content-box;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.sheet .cr-h h3{margin:0;font-size:19px;line-height:1.25}
+.cred>div>p{margin-top:12px;color:var(--mist);font-size:15px;line-height:1.5}
+.cred small{display:block;margin-top:16px;color:var(--mist);font-size:12.5px;font-weight:600}
+.cred ul{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.cred li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;font-size:15px;line-height:1.45}
+.cred li .ic{width:18px;height:18px;margin-top:2px}
+.cr-p .ic{color:var(--ok)}
+.cr-c .ic{color:var(--warn)}
+@media (max-width:1040px){.cred{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cred{grid-template-columns:1fr}.cred>div{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -737,7 +753,7 @@ ins{color:var(--ok);text-decoration:none;font-size:.85em}
 <button type="button" class="sb" aria-label="Search the findings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button>
 <button type="button" class="sc" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </header>
-<div class="pgn" aria-hidden="true"><b>1</b> / <span>16</span></div>
+<div class="pgn" aria-hidden="true"><b>1</b> / <span>17</span></div>
 <div id="res" class="res" role="listbox" aria-label="Search results" hidden></div>
 
 <div id="wave" class="burst wave" aria-hidden="true"></div>
@@ -885,6 +901,15 @@ td:first-child{font-weight:600}
 <h3>Social media</h3>
 <div class="social"><span class="snum">0</span><div><b>Instagram posts</b><span>Nothing posted yet, and the website links to no social accounts.</span><p class="q">Could short videos show the gear, and the people behind it?</p></div></div>
 <p class="note">Stats are our first impressions of the public site, out of 10. Red marks 2 or below.</p>
+</div>
+<div class="dim"></div>
+</section>
+<section class="sheet dtm" data-co="dtm" data-t="Rock solid">
+<div class="in">
+<h2>Rock solid, without naming clients.</h2>
+<p class="sub">DTM’s agencies stay private, and the site still proves DTM is the real thing. Six ways to show it, and what each one takes.</p>
+<div class="cred"><div><div class="cr-h"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><h3>Feature the manufacturers</h3></div><p>Show the brands DTM is trusted to represent, not the agencies it sells to.</p><small>Why it helps</small><ul class="cr-p"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Makers want to be listed, and “authorized representative” says DTM has been vetted.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Buyers finally see what DTM carries.</span></li></ul><small>Keep in mind</small><ul class="cr-c"><li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Needs each maker’s OK. Show a curated set so it reads as focused.</span></li></ul></div><div><div class="cr-h"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><h3>Make the people the proof</h3></div><p>A photo, a title and one line of service history for every rep.</p><small>Why it helps</small><ul class="cr-p"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Real faces answer “can I trust them?” faster than anything else.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>More than half the team served. That story should lead.</span></li></ul><small>Keep in mind</small><ul class="cr-c"><li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Each rep approves their own photo and bio.</span></li></ul></div><div><div class="cr-h"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><h3>Numbers that show depth</h3></div><p>Founded 2012, combined years in law enforcement, a dedicated rep for every region.</p><small>Why it helps</small><ul class="cr-p"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Shows commitment without naming anyone.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Gives search engines and AI tools clear facts to repeat.</span></li></ul><small>Keep in mind</small><ul class="cr-c"><li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Every number has to be true and current. Skip totals that could read as stretched thin.</span></li></ul></div><div><div class="cr-h"><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg><h3>Anonymous testimonials</h3></div><p>Real quotes, credited by role, such as “Fleet manager, county sheriff’s office, Southeast.”</p><small>Why it helps</small><ul class="cr-p"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Real voices, without exposing any agency.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Manufacturers can be named, which adds weight.</span></li></ul><small>Keep in mind</small><ul class="cr-c"><li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Every quote must be real and approved. Leaving names off is fine; making quotes up isn’t.</span></li></ul></div><div><div class="cr-h"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><h3>Outside proof</h3></div><p>Associations, awards and trade-show booths, where others vouch for DTM.</p><small>Why it helps</small><ul class="cr-p"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Proof from others carries more weight than praising yourself.</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>DTM is already on the Florida Police Chiefs and Ohio Tactical Officers vendor lists.</span></li></ul><small>Keep in mind</small><ul class="cr-c"><li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>List only current memberships and earned awards, and update them every year.</span></li></ul></div><div><div class="cr-h"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><h3>Fix what quietly hurts trust</h3></div><p>Right inboxes, no typos, full titles, a privacy policy and a promise to reply.</p><small>Why it helps</small><ul class="cr-p"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>The fastest win: small errors say “small operation.”</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>“Every inquiry answered within one business day” says the opposite.</span></li></ul><small>Keep in mind</small><ul class="cr-c"><li><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>Someone has to own the inbox and keep rep details in one place.</span></li></ul></div></div>
+<p class="why"><b>Where to start:</b> the people. Real faces and service records build trust fastest, and they’re DTM’s biggest strength.</p>
 </div>
 <div class="dim"></div>
 </section>
@@ -1203,7 +1228,7 @@ sheets.forEach(s=>{s._in=$('.in',s);s._dim=$('.dim',s);s._ring=$('.ring',s);s._b
 $$('table.stack').forEach(t=>{const h=$$('thead th',t).map(th=>th.textContent.trim());$$('tbody tr',t).forEach(tr=>[...tr.children].forEach((td,i)=>{if(h[i]&&!td.hasAttribute('data-l'))td.setAttribute('data-l',h[i])}))});
 sheets.forEach(s=>{if(!s.classList.contains('pv'))return;const src=$('.web .mk',s),dst=$('.phone .scr',s);if(src&&dst&&!$('.mk',dst))dst.appendChild(src.cloneNode(true));s._devs=$$('.scr',s).map(scr=>({scr,mk:$('.mk',scr),s:1,d:0,on:false,p:-1})).filter(d=>d.mk)});
 
-const RV='.sub,.note,.why,.pos,.facts>div,.rows li,.ticks li,.figs>div,.chips li,.br li,.root,.steps li,.trio>div,.src>div,.sw>div,.spec,.build>div,.devs,.bars li,.toc li,.lede,.by,.tag,.made,.in>h3,.cols>div>h3,.nx p,.rh,.route,.tile,.g,.anno,.hub,.door,.big-stat,.paper,.stamp,.prices>div,.eq,.flow li,.kits>div,.navt>div,.vs-r,.gate li,.fix,.pkg,.mtx tr,.road,.emb,.tw,.nxt,.read,.lead,.bi figure,.impq,.imp>div,.stg,.social,.qs .q,.paths>div,.cmpw,.svc>div,.shub';
+const RV='.sub,.note,.why,.pos,.facts>div,.rows li,.ticks li,.figs>div,.chips li,.br li,.root,.steps li,.trio>div,.src>div,.sw>div,.spec,.build>div,.devs,.bars li,.toc li,.lede,.by,.tag,.made,.in>h3,.cols>div>h3,.nx p,.rh,.route,.tile,.g,.anno,.hub,.door,.big-stat,.paper,.stamp,.prices>div,.eq,.flow li,.kits>div,.navt>div,.vs-r,.gate li,.fix,.pkg,.mtx tr,.road,.emb,.tw,.nxt,.read,.lead,.bi figure,.impq,.imp>div,.stg,.social,.qs .q,.paths>div,.cmpw,.svc>div,.shub,.cred>div';
 const AN=!reduce&&'IntersectionObserver' in window;
 function countUp(el,delay){if(el._c)return;el._c=1;const to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}),t0=performance.now()+delay+200,dur=1400;el.textContent=fmt(0);const st=n=>{const t=Math.min(1,Math.max(0,(n-t0)/dur));el.textContent=fmt(to*(1-Math.pow(1-t,3)));if(t<1)requestAnimationFrame(st);else el.textContent=fmt(to)};requestAnimationFrame(st)}
 if(AN){
