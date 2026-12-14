@@ -747,6 +747,28 @@ span.srcl{text-decoration:none}
 .b-bulk .m-ctas{margin-top:24px}
 @container mk (max-width:600px){.b-form{grid-template-columns:1fr;gap:12px}.b-f i{font-size:15px;padding:11px 12px}}
 
+/* Fine print: a clear step below card text (html .sheet beats the base rules later in the page) */
+html .sheet .note{font-size:13px;line-height:1.55}
+html .sheet .by{font-size:13px}
+html .sheet .made{font-size:14px}
+@media (max-width:640px){
+  html .sheet .note,html .sheet .by,html .sheet .made{font-size:12.5px}
+  html .sheet .srcl{font-size:12px}
+  html .sheet .facts dt,html .sheet .go small{font-size:12.5px}
+}
+/* Phones and tablets: lighter effects while scrolling */
+.sheet .dim{will-change:opacity}
+@media (hover:none) and (pointer:coarse){
+  .sheet .in,.sheet .big{will-change:auto}
+  html .hd::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,10,16,.95)}
+  html .tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,10,16,.96)}
+  html .badge{filter:none}
+  html.anim .rv{transition:opacity .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .55s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+  html.anim .rv:not(.rv-in){transform:translateY(14px)}
+  html.anim tr.rv:not(.rv-in){transform:none}
+  html .sheet~.sheet{margin-top:18vh}
+}
+
 </style>
 </head>
 <body>
@@ -1310,7 +1332,7 @@ td:first-child{font-weight:600}
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement,main=$('#main'),sheets=$$('.sheet'),hd=$('.hd'),logo=$('.logo'),mark=$('#mark'),ph=$('.ph'),prog=$('.prog'),pill=$('.pill'),tabs=$$('.tabs button'),burst=$('#burst'),wave=$('#wave'),q=$('#q'),res=$('#res');
-const reduce=false;
+const reduce=false;const COARSE=matchMedia('(hover:none) and (pointer:coarse)').matches;
 const fly=false;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
@@ -1336,7 +1358,7 @@ if(AN){
     walk(h);h.classList.add('rv','hw');
   });
   $$(RV).forEach(el=>{if(!el.closest('.mk')&&!el.parentElement.closest('.rv'))el.classList.add('rv')});
-  const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).sort((a,b)=>(a.boundingClientRect.top-b.boundingClientRect.top)||(a.boundingClientRect.left-b.boundingClientRect.left)).forEach(e=>{const el=e.target,d=Math.min(k++,9)*70;el.style.setProperty('--d',d+'ms');el.classList.add('rv-in');io.unobserve(el);$$('[data-count]',el).forEach(c=>countUp(c,d))})},{rootMargin:'0px 0px -6% 0px',threshold:.08});
+  const io=new IntersectionObserver(es=>{let k=0;es.filter(e=>e.isIntersecting).sort((a,b)=>(a.boundingClientRect.top-b.boundingClientRect.top)||(a.boundingClientRect.left-b.boundingClientRect.left)).forEach(e=>{const el=e.target,d=COARSE?Math.min(k++,4)*45:Math.min(k++,9)*70;el.style.setProperty('--d',d+'ms');el.classList.add('rv-in');io.unobserve(el);$$('[data-count]',el).forEach(c=>countUp(c,d))})},{rootMargin:COARSE?'0px 0px 12% 0px':'0px 0px -6% 0px',threshold:COARSE?0:.08});
   $$('.rv').forEach(el=>io.observe(el));
 }
 
@@ -1397,9 +1419,9 @@ function update(){
     const p=reduce?0:clamp(1-nt/vh,0,1);
     if(p!==s._p){
       s._p=p;
-      s._in.style.transform=p>0?'scale('+(1-.06*p).toFixed(4)+')':'';
+      s._in.style.transform=p>0&&!COARSE?'scale('+(1-.06*p).toFixed(4)+')':'';
       if(s._dim)s._dim.style.opacity=(.62*p).toFixed(3);
-      if(s._big)s._big.style.transform=p>0?'translate('+(-7*p).toFixed(2)+'vw,'+(-5*p).toFixed(2)+'vh)':'';
+      if(s._big)s._big.style.transform=p>0&&!COARSE?'translate('+(-7*p).toFixed(2)+'vw,'+(-5*p).toFixed(2)+'vh)':'';
     }
     const hide=nt<=0;
     if(s._hid!==hide){s._hid=hide;s.style.visibility=hide?'hidden':''}
