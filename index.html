@@ -579,6 +579,15 @@ ins{color:var(--ok);text-decoration:none;font-size:.85em}
 .pv .pvh .sub{max-width:52ch}
 @media (max-width:600px){.gauges.sm{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 4px}.gauges.sm .g svg{width:64px;height:64px}.gauges.sm .g>b{width:64px;height:64px;margin-left:-32px;font-size:19px}.gauges.sm .g>span{font-size:11.5px}}
 
+/* First page: the question leads */
+.sheet.hero{--pt:clamp(36px,7vh,88px);--fs:clamp(40px,6.6vw,88px)}
+.hero h1{max-width:15ch;font-size:var(--fs);line-height:.98;letter-spacing:-.035em}
+.hero .lede{margin-top:clamp(18px,3vh,28px)}
+.hero .by{margin:14px 0 0;font-size:14px;font-weight:500}
+.sheet.hero .ring{top:calc(var(--hh) + var(--pt) + var(--fs))}
+.sheet.hero .fade{background:linear-gradient(to bottom,transparent calc(var(--hh) + var(--pt) + 2 * var(--fs)),var(--deep) calc(var(--hh) + var(--pt) + 2 * var(--fs) + 200px))}
+@media (max-width:760px){.sheet.hero .ring{display:none}}
+
 </style>
 </head>
 <body>
@@ -654,7 +663,7 @@ ins{color:var(--ok);text-decoration:none;font-size:.85em}
 </header>
 <div class="pgn" aria-hidden="true"><b>1</b> / <span>16</span></div>
 <div id="res" class="res" role="listbox" aria-label="Search results" hidden></div>
-<div id="mark" class="mark" aria-hidden="true">O.I.M.</div>
+
 <div id="wave" class="burst wave" aria-hidden="true"></div>
 <div id="burst" class="burst" aria-hidden="true"><div><i class="blg"></i><span></span></div></div>
 
@@ -690,10 +699,9 @@ h1{position:relative;max-width:17ch;font-size:clamp(32px,4.8vw,52px)}
 <div class="in">
 <svg class="ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="rh" d="M500 500m-440 0a440 440 0 1 1 880 0a440 440 0 1 1-880 0"/></defs><circle cx="500" cy="500" r="495"/><circle cx="500" cy="500" r="345"/><circle cx="500" cy="500" r="240"/><text><textPath href="#rh" textLength="2740" lengthAdjust="spacing">Representation / Infrastructure / Growth / Representation / Infrastructure / Growth / </textPath></text></svg>
 <div class="fade"></div>
-<div class="ph" aria-hidden="true">O.I.M.</div>
-<p class="by">Ocean In Motion<br>Public website findings, December 14, 2026</p>
 <h1>What does a buyer see at first look?</h1>
 <p class="lede">We looked at the public websites and social media of DTM Sales &amp; Marketing, Magnetic Medic and Tier One Systems. For each one: first impressions, where leads are leaking, and what it could be.</p>
+<p class="by">Public website findings by Ocean In Motion, December 14, 2026</p>
 <ol class="toc">
 <li><button type="button" class="dtm" data-go="dtm"><span class="tlg L-dtm" aria-hidden="true"></span><span class="nm">DTM Sales &amp; Marketing</span> <span class="fo">Modernize and optimize an existing corporate presence.</span> <span class="bf"><b>What it could be</b> A sleek, tactical showroom for what DTM sells.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
 <li><button type="button" class="mm" data-go="mm"><span class="tlg L-mm" aria-hidden="true"></span><span class="nm">Magnetic Medic</span> <span class="fo">Develop a storefront into a scalable commercial and institutional sales system.</span> <span class="bf"><b>What it could be</b> A store as good as the product, with room to grow.</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M15 22h13m-5-5 5 5-5 5"/></svg></button></li>
@@ -1104,7 +1112,7 @@ td:first-child{font-weight:600}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement,main=$('#main'),sheets=$$('.sheet'),hd=$('.hd'),logo=$('.logo'),mark=$('#mark'),ph=$('.ph'),prog=$('.prog'),pill=$('.pill'),tabs=$$('.tabs button'),burst=$('#burst'),wave=$('#wave'),q=$('#q'),res=$('#res');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fly=!reduce;
+const fly=false;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
 const acc={dtm:'#86ACFF',mm:'#FF6B5D',t1:'#C9D3DD',end:'#3DBCCA'};
@@ -1309,7 +1317,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('pointerdown',e=>{if(!res.hidden&&!e.target.closest('.res,.sx'))closeRes()});
 
-if(!fly){mark.remove();ph.style.visibility='visible';logo.classList.add('on')}
+if(!fly){if(mark)mark.remove();logo.classList.add('on')}
 measure();
 if(location.hash){const i=at(location.hash.slice(1));if(i>-1)scrollTo(0,tops[i])}
 cy=ty=scrollY;update();
